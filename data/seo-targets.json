@@ -1,5 +1,5 @@
 {
-  "_doc": "คำค้นเป้าหมาย 44 คำ ใช้กับ npm run seo (ตรวจหน้าเว็บเรา) และใช้ติดตามตำแหน่งใน Search Console ทุกสัปดาห์ ดู docs/seo-baseline.md — url คือหน้าของเราที่ควรติดคำนั้น, schema คือชนิด JSON-LD ที่หน้านั้นต้องมี, also คือคำสะกดอื่นที่นับว่าตรง (เช่น ไฟแช็ก/ไฟแช็ค), started คือวันที่เริ่มติดตาม ห้ามใส่ตัวเลขตำแหน่งหรือยอดดูที่ไม่ได้มาจาก Search Console",
+  "_doc": "คำค้นเป้าหมาย 49 คำ ใช้กับ npm run seo (ตรวจหน้าเว็บเรา) และใช้ติดตามตำแหน่งใน Search Console ทุกสัปดาห์ ดู docs/seo-baseline.md — url คือหน้าของเราที่ควรติดคำนั้น, schema คือชนิด JSON-LD ที่หน้านั้นต้องมี, also คือคำสะกดอื่นที่นับว่าตรง (เช่น ไฟแช็ก/ไฟแช็ค), started คือวันที่เริ่มติดตาม ห้ามใส่ตัวเลขตำแหน่งหรือยอดดูที่ไม่ได้มาจาก Search Console",
   "started": "2026-10-09",
   "groups": {
     "brand": "แบรนด์และชื่อร้าน",
@@ -278,6 +278,62 @@
       "url": "/products/safety-pins-diaper.html",
       "schema": [
         "FAQPage"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดร้านซักรีด",
+      "group": "pins",
+      "url": "/products/safety-pins-laundry.html",
+      "schema": [
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด ซักรีด"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดโรงแรม",
+      "group": "pins",
+      "url": "/products/safety-pins-laundry.html",
+      "schema": [
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด โรงแรม"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดงานฝีมือ",
+      "group": "pins",
+      "url": "/products/safety-pins-craft.html",
+      "schema": [
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด งานฝีมือ"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดร้อยลูกปัด",
+      "group": "pins",
+      "url": "/products/safety-pins-craft.html",
+      "schema": [
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด ร้อยลูกปัด"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดทำพวงกุญแจ",
+      "group": "pins",
+      "url": "/products/safety-pins-craft.html",
+      "schema": [
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด ทำพวงกุญแจ",
+        "เข็มกลัด พวงกุญแจ"
       ]
     },
     {

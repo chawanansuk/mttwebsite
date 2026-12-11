@@ -244,5 +244,23 @@
  "/products/mtt-brand.html": {
   "title": "M.T.T. lion-brand products | MTT Hardware",
   "desc": "MTT Hardware's own M.T.T. lion brand: padlocks, keyed-alike sets, safety pins, adjustable wrenches, kitchen knives and caulking guns, with pack counts."
+ },
+ "/products/safety-pins-laundry.html": {
+  "title": "Safety pins for laundries and hotels, by the box | MTT",
+  "desc": "Safety pins for laundries and hotels: sizes 0 and 1 for number tags, size 4 for blankets and towels. Sold by the box, counted not weighed, tax invoices."
+ },
+ "/products/safety-pins-craft.html": {
+  "title": "Safety pins for crafts, beading and keychains | MTT",
+  "desc": "Safety pins for craft work: tiny size 000 for beading and jewellery, jumbo size 7 for keychains, size 5 for costumes. Small quantities, shipped nationwide."
+ },
+ "/articles/safety-pin-rust-care.html": {
+  "title": "Do safety pins rust? Storage and care | MTT Hardware",
+  "h1": "Do safety pins rust? How to store and care for them",
+  "desc": "Silver safety pins are nickel-plated steel, not stainless, so they can rust if left damp. How to store them, when to discard one, and how the materials compare."
+ },
+ "/articles/safety-pin-size-chart-printable.html": {
+  "title": "Actual-size safety pin chart, printable | MTT Hardware",
+  "h1": "Actual-size safety pin chart: print it and compare, all ten sizes",
+  "desc": "A printable actual-size chart of all ten safety pin sizes, 000 to 7 (19–85 mm). Print on A4, lay your pin on it to find the size, with a wire-gauge table."
  }
 }

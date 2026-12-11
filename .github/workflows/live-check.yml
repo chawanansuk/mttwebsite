@@ -1,0 +1,21 @@
+name: Live check
+
+# ตรวจเว็บจริงหลัง Vercel deploy ขึ้น Production เสร็จ (และกดรันเองได้)
+# CI ปกติตรวจจากไฟล์ในเครื่อง จึงไม่เห็นของที่พังเฉพาะบนเว็บจริง — ดูหัวไฟล์ _live-check.mjs
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check the live site against sitemap.xml
+        run: node _live-check.mjs

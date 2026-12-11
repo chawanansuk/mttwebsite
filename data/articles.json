@@ -584,6 +584,56 @@
           "sub_en": "Every M.T.T. padlock size with carton counts"
         }
       ]
+    },
+    {
+      "slug": "safety-pin-rust-care",
+      "cat": "pins",
+      "short_th": "เข็มกลัดเป็นสนิมไหม",
+      "short_en": "Do safety pins rust?",
+      "eyebrow_th": "คู่มือดูแลเข็มกลัด",
+      "eyebrow_en": "Safety pin care guide",
+      "h1_th": "เข็มกลัดเป็นสนิมไหม เก็บและดูแลยังไงให้ใช้ได้นาน",
+      "h1_en": "Do safety pins rust? How to store and care for them",
+      "title_th": "เข็มกลัดเป็นสนิมไหม เก็บยังไงให้ใช้ได้นาน",
+      "desc_th": "เข็มกลัดสีเงินเป็นเหล็กชุบนิกเกิล ไม่ใช่สแตนเลส เป็นสนิมได้ถ้าโดนความชื้นนาน วิธีเก็บไม่ให้เป็นสนิม เข็มแบบไหนควรทิ้ง และเทียบนิกเกิล สแตนเลส ทองเหลือง",
+      "og_desc_th": "เหล็กชุบนิกเกิลไม่ใช่สแตนเลส เก็บยังไงไม่ให้เป็นสนิม",
+      "card_th": "ทำไมเป็นสนิม เก็บยังไงให้ใช้ได้นาน และเข็มแบบไหนควรทิ้ง",
+      "card_en": "Why they rust, how to store them, and when to throw one away",
+      "keywords": "เข็มกลัดเป็นสนิมไหม, เข็มกลัดสแตนเลส, เข็มกลัดชุบนิกเกิล, วิธีเก็บเข็มกลัด, เข็มกลัดขึ้นสนิม, เข็มกลัดซ่อนปลาย",
+      "image": "assets/img/products/safety-pins-og.png",
+      "image_w": 1200,
+      "image_h": 630,
+      "published": "2026-12-11",
+      "modified": "2026-12-11",
+      "related": [
+        "which-safety-pin-size",
+        "safety-pin-size-chart-printable"
+      ]
+    },
+    {
+      "slug": "safety-pin-size-chart-printable",
+      "cat": "pins",
+      "short_th": "ตารางขนาดเข็มกลัดเท่าของจริง",
+      "short_en": "Actual-size pin chart",
+      "eyebrow_th": "ตารางพิมพ์ได้",
+      "eyebrow_en": "Printable chart",
+      "h1_th": "ตารางขนาดเข็มกลัดเท่าของจริง พิมพ์แล้ววางเทียบได้ ครบ 10 เบอร์",
+      "h1_en": "Actual-size safety pin chart: print it and compare, all ten sizes",
+      "title_th": "ตารางขนาดเข็มกลัดเท่าของจริง พิมพ์ได้",
+      "desc_th": "ตารางขนาดเข็มกลัดซ่อนปลายเท่าของจริง ครบ 10 เบอร์ 000–7 ยาว 19–85 มม. พิมพ์ลง A4 แล้ววางเข็มทาบหาเบอร์ได้ พร้อมวิธีพิมพ์ให้ได้ขนาดจริงและตารางขนาดลวด",
+      "og_desc_th": "ครบ 10 เบอร์ 000–7 พิมพ์ลง A4 แล้ววางเข็มทาบเทียบ",
+      "card_th": "พิมพ์ลง A4 แล้ววางเข็มทาบหาเบอร์ ครบ 10 เบอร์ 000–7",
+      "card_en": "Print on A4 and lay a pin on it to find its size, all ten sizes",
+      "keywords": "ตารางขนาดเข็มกลัด, ขนาดเข็มกลัด, เข็มกลัดเบอร์อะไร, เข็มกลัดกี่มิล, เข็มกลัดขนาดจริง, เข็มกลัดซ่อนปลาย",
+      "image": "assets/img/products/safety-pins-og.png",
+      "image_w": 1200,
+      "image_h": 630,
+      "published": "2026-12-11",
+      "modified": "2026-12-11",
+      "related": [
+        "which-safety-pin-size",
+        "safety-pin-rust-care"
+      ]
     }
   ]
 }

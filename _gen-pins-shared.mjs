@@ -13,6 +13,8 @@ const PAGES = {
   "products/safety-pins-canvas.html": { from: "ผ้าใบ" },
   "products/safety-pins-diaper.html": { from: "ผ้าอ้อม" },
   "products/safety-pins-tags.html": { from: "ป้ายราคา" },
+  "products/safety-pins-laundry.html": { from: "ซักรีด โรงแรม" },
+  "products/safety-pins-craft.html": { from: "งานฝีมือ" },
   "products/safety-pins-lion-brand.html": { from: "ตราสิงโต" },
 };
 const check = process.argv.includes("--check");

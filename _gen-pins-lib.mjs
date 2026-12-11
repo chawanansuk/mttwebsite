@@ -222,6 +222,8 @@ const PAGE_FIGS = {
   "safety-pins-tags.html": { pins: ["000", "00"] },
   "safety-pins-diaper.html": { pins: ["4"] },
   "safety-pins-canvas.html": { pins: ["5", "6", "7"] },
+  "safety-pins-laundry.html": { pins: ["0", "1", "4"] },
+  "safety-pins-craft.html": { pins: ["000", "5", "7"] },
   "safety-pins-wholesale.html": { wide: ["safety-pin-sizes", 1535, 1024, "เข็มกลัดซ่อนปลาย ตราสิงโต ครบ 10 เบอร์ 000–7 เรียงจากเล็กไปใหญ่ พร้อมความยาวและขนาดลวด", "Lion-brand safety pins in all ten sizes, 000 to 7, smallest to largest, with length and wire gauge", "ครบ 10 เบอร์ 000–7 ยาว 19–85 มม.", "All ten sizes, 000 to 7, 19–85 mm"] },
   "safety-pins-lion-brand.html": { posters: [
     ["safety-pins-hero", "เข็มกลัดซ่อนปลาย ตราสิงโต 10 ขนาด 19–85 มม. เทียบเบอร์ 000 เบอร์ 1 เบอร์ 4 และเบอร์ 7", "Lion-brand safety pins, ten sizes from 19 to 85 mm: sizes 000, 1, 4 and 7 side by side", "10 ขนาด ตั้งแต่เบอร์ 000 ถึงเบอร์ 7", "Ten sizes, 000 to 7"],
@@ -261,19 +263,23 @@ const USE_PAGES = {
   "safety-pins-tags.html": ["เข็มกลัดติดป้ายราคา", "Tag pins", "เบอร์ 000 และ 00 สำหรับแท็กสินค้าและป้ายเสื้อผ้า", "Sizes 000 and 00 for product and garment tags"],
   "safety-pins-diaper.html": ["เข็มกลัดผ้าอ้อม", "Diaper pins", "เบอร์ 4 สำหรับผ้าอ้อม ผ้าห่ม และผ้าขนหนู", "Size 4 for diapers, blankets and towels"],
   "safety-pins-canvas.html": ["เข็มกลัดผ้าใบ เต็นท์", "Canvas & tent pins", "เบอร์ใหญ่ 5–7 สำหรับผ้าใบ ผ้าเวที และงานหนัก", "Large sizes 5–7 for canvas, stage fabric and heavy work"],
+  "safety-pins-laundry.html": ["เข็มกลัดร้านซักรีด โรงแรม", "Laundry & hotel pins", "เบอร์ 0 และ 1 ติดป้ายหมายเลขผ้า เบอร์ 4 กลัดผ้าห่ม", "Sizes 0 and 1 for number tags, size 4 for blankets"],
+  "safety-pins-craft.html": ["เข็มกลัดงานฝีมือ", "Craft pins", "เบอร์ 000 ร้อยลูกปัด เบอร์ 7 ทำพวงกุญแจ", "Size 000 for beading, size 7 for keychains"],
   "safety-pins-wholesale.html": ["เข็มกลัดขายส่งยกกล่อง", "Wholesale by the box", "จำนวนต่อกล่องของทุกเบอร์ และวิธีสั่ง", "Per-box counts for every size, and how to order"],
 };
-const A_SIZE = "which-safety-pin-size", A_BOX = "safety-pins-how-many-boxes", A_BIB = "how-to-pin-race-bib", A_KIT = "race-kit-bib-pickup-checklist", A_SRC = "lion-pins-direct-or-reseller";
+const A_SIZE = "which-safety-pin-size", A_BOX = "safety-pins-how-many-boxes", A_BIB = "how-to-pin-race-bib", A_KIT = "race-kit-bib-pickup-checklist", A_SRC = "lion-pins-direct-or-reseller", A_RUST = "safety-pin-rust-care", A_CHART = "safety-pin-size-chart-printable";
 const RELATED = {
-  "safety-pins.html": { cards: [A_BOX, A_BIB, A_KIT, A_SRC] },
+  "safety-pins.html": { cards: [A_CHART, A_BOX, A_RUST, A_BIB, A_KIT, A_SRC] },
   "safety-pins-running.html": { cards: [A_SIZE, A_BOX], uses: true },
   "safety-pins-tags.html": { cards: [A_SIZE, A_BOX], uses: true },
   "safety-pins-diaper.html": { cards: [A_SIZE, A_BOX], uses: true },
   "safety-pins-canvas.html": { cards: [A_SIZE, A_BOX], uses: true },
+  "safety-pins-laundry.html": { cards: [A_RUST, A_SIZE, A_BOX], uses: true },
+  "safety-pins-craft.html": { cards: [A_CHART, A_SIZE, A_RUST], uses: true },
   "safety-pins-wholesale.html": { cards: [A_SIZE, A_SRC], uses: true },
-  "safety-pins-lion-brand.html": { cards: [A_BOX, A_SIZE], uses: true },
+  "safety-pins-lion-brand.html": { cards: [A_BOX, A_SIZE, A_RUST], uses: true },
 };
-const SIZE_USE = { "000": "safety-pins-tags.html", "00": "safety-pins-tags.html", "0": "safety-pins-running.html", "2": "safety-pins-running.html", "4": "safety-pins-diaper.html", "5": "safety-pins-canvas.html", "6": "safety-pins-canvas.html", "7": "safety-pins-canvas.html" };
+const SIZE_USE = { "000": "safety-pins-tags.html", "00": "safety-pins-tags.html", "0": "safety-pins-running.html", "1": "safety-pins-laundry.html", "2": "safety-pins-running.html", "4": "safety-pins-diaper.html", "5": "safety-pins-canvas.html", "6": "safety-pins-canvas.html", "7": "safety-pins-canvas.html" };
 const gcard = (href, tagTh, tagEn, th, en, subTh, subEn) => `      <a class="gcard" href="${href}">
         <span class="tag" ${bi(tagTh, tagEn)}</span>
         <h3 ${bi(th, en)}</h3>
@@ -297,7 +303,7 @@ export function relatedForSize(no, base = "../") {
   const cards = [];
   if (SIZE_USE[no]) cards.push(useCard(SIZE_USE[no]));
   cards.push(artCard(A_SIZE, base), artCard(A_BOX, base));
-  if (no === "0" || no === "2") cards.push(artCard(A_BIB, base));
+  cards.push(artCard(no === "0" || no === "2" ? A_BIB : A_CHART, base));
   return relatedWrap(cards, "").html;
 }
 
