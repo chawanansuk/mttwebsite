@@ -1,5 +1,5 @@
 {
-  "_doc": "คำค้นเป้าหมาย 49 คำ ใช้กับ npm run seo (ตรวจหน้าเว็บเรา) และใช้ติดตามตำแหน่งใน Search Console ทุกสัปดาห์ ดู docs/seo-baseline.md — url คือหน้าของเราที่ควรติดคำนั้น, schema คือชนิด JSON-LD ที่หน้านั้นต้องมี, also คือคำสะกดอื่นที่นับว่าตรง (เช่น ไฟแช็ก/ไฟแช็ค), started คือวันที่เริ่มติดตาม ห้ามใส่ตัวเลขตำแหน่งหรือยอดดูที่ไม่ได้มาจาก Search Console",
+  "_doc": "คำค้นเป้าหมาย 59 คำ ใช้กับ npm run seo (ตรวจหน้าเว็บเรา) และใช้ติดตามตำแหน่งใน Search Console ทุกสัปดาห์ ดู docs/seo-baseline.md — url คือหน้าของเราที่ควรติดคำนั้น, schema คือชนิด JSON-LD ที่หน้านั้นต้องมี, also คือคำสะกดอื่นที่นับว่าตรง (เช่น ไฟแช็ก/ไฟแช็ค), started คือวันที่เริ่มติดตาม ห้ามใส่ตัวเลขตำแหน่งหรือยอดดูที่ไม่ได้มาจาก Search Console",
   "started": "2026-10-09",
   "groups": {
     "brand": "แบรนด์และชื่อร้าน",
@@ -504,6 +504,109 @@
       "schema": [
         "Article",
         "FAQPage"
+      ]
+    },
+    {
+      "kw": "ประแจปากตายแหวนข้าง",
+      "group": "tools",
+      "url": "/products/tool-combination-wrenches.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "kw": "ประแจแหวนคู่",
+      "group": "tools",
+      "url": "/products/tool-double-ring-wrenches.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "kw": "คีมปากแหลม",
+      "group": "tools",
+      "url": "/products/tool-long-nose-pliers.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "kw": "คีมหนีบแหวน",
+      "group": "tools",
+      "url": "/products/tool-circlip-pliers.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "also": [
+        "คีมถ่างแหวน"
+      ]
+    },
+    {
+      "kw": "กรรไกรตัดเหล็กเส้น",
+      "group": "tools",
+      "url": "/products/tool-bolt-cutters.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "kw": "กรรไกรตัดท่อ PVC",
+      "group": "tools",
+      "url": "/products/tool-pvc-pipe-cutters.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "also": [
+        "กรรไกรตัดท่อ พีวีซี"
+      ]
+    },
+    {
+      "kw": "ดอกสว่านเจาะเหล็ก",
+      "group": "tools",
+      "url": "/products/tool-hss-twist-drills.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "also": [
+        "ดอกสว่าน เจาะเหล็ก",
+        "ดอกสว่านไฮสปีด"
+      ]
+    },
+    {
+      "kw": "โฮลซอว์เจาะเหล็ก",
+      "group": "tools",
+      "url": "/products/tool-hss-hole-saws.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "also": [
+        "โฮลซอว์"
+      ]
+    },
+    {
+      "kw": "กุญแจสิงห์เงิน",
+      "group": "tools",
+      "url": "/products/tool-silver-lion-padlocks.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "kw": "กุญแจสิงห์ทอง",
+      "group": "tools",
+      "url": "/products/tool-gold-lion-padlocks.html",
+      "schema": [
+        "ItemList",
+        "BreadcrumbList"
       ]
     }
   ]

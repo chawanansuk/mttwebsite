@@ -5,7 +5,7 @@
    ============================================================ */
 import { writeFileSync } from "fs";
 import { bakeChrome } from "./_chrome.mjs";
-import { SITE, DATA, ARTICLE_DATA, esc, bi, tr, assertTranslated, mergeGroups, groupHTML, grpNavHTML, headHTML, scriptsHTML, crumbsHTML, ctaBandHTML, guideCardsHTML } from "./_gen-lib.mjs";
+import { SITE, DATA, ARTICLE_DATA, familyOf, esc, bi, tr, assertTranslated, mergeGroups, groupHTML, grpNavHTML, headHTML, scriptsHTML, crumbsHTML, ctaBandHTML, guideCardsHTML } from "./_gen-lib.mjs";
 
 /* คู่มือที่เกี่ยวข้องท้ายหน้าหมวด (ลิงก์ในเนื้อหาจากหน้าสินค้าไปบทความ) — slug ต้องมีใน data/articles.json */
 const GUIDES = {
@@ -188,6 +188,12 @@ const brandOf = (id) => BRAND[id] || { th: "WYNNTOOLS", en: "WYNNTOOLS", eyebrow
 
 const NAV = Object.entries(META).map(([id, m]) => { const c = DATA.categories.find((c) => c.id === id); return { id, file: m.file, th: c?.th || id, en: m.name_en }; });
 
+/* กลุ่มที่มีหน้าเฉพาะของตัวเอง (data/tool-families.json) ได้ลิงก์ใต้ตาราง */
+function famLink(catId, g) {
+  const f = familyOf(catId, g.th);
+  return f ? `\n    <p class="srcline"><a href="tool-${f.slug}.html" data-th="ดูหน้าเฉพาะของ${esc(g.th)} →" data-en="${esc(f.name_en)}: dedicated page →">ดูหน้าเฉพาะของ${esc(g.th)} →</a></p>` : "";
+}
+
 function page(cat) {
   const m = META[cat.id];
   const b = brandOf(cat.id);
@@ -262,7 +268,7 @@ ${other.map((n) => `      <a href="${n.file}" data-th="${esc(n.th)}" data-en="${
 ${grpNavHTML(groups)}
 
     ${bi(`${cat.th} — ${total} รายการ`, `${m.name_en}: ${total} items`, "h2", "vh")}
-${groups.map((g, i) => groupHTML(g, i, b.th)).join("\n\n")}
+${groups.map((g, i) => groupHTML(g, i, b.th, famLink(cat.id, g))).join("\n\n")}
 
 ${guidesHTML(cat.id)}${ctaBandHTML("เจอรหัสที่ต้องการแล้ว? กดที่รหัสเพื่อถามราคา", "Found your item number? Tap it to ask price", `สอบถามราคา${b.th === "WYNNTOOLS" ? "เครื่องมือ WYNNTOOLS หมวด" : ""}${cat.th}`)}
   </div>

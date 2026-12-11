@@ -60,6 +60,9 @@ const ALL_PAGES = ["/", "/products", "/index.html", "/products/index.html", "/pr
 for (const a of JSON.parse(readFileSync(join(ROOT, "data/articles.json"), "utf8")).articles) {
   const u = `/articles/${a.slug}.html`; if (!ALL_PAGES.includes(u)) ALL_PAGES.push(u);
 }
+/* หน้าสินค้ารายตระกูลของเครื่องมือ (data/tool-families.json) */
+const TOOL_FAMILIES = JSON.parse(readFileSync(join(ROOT, "data/tool-families.json"), "utf8")).families;
+for (const f of TOOL_FAMILIES) ALL_PAGES.push(`/products/tool-${f.slug}.html`);
 
 /* ---- header/footer อยู่ใน HTML ดิบ (บอตที่ไม่รัน JS เห็น) และตรงกับ _chrome.mjs ---- */
 console.log("\n[ header/footer ฝังใน HTML ]");
@@ -456,6 +459,41 @@ console.log("\n[ เข็มกลัด: เนื้อหาเฉพาะ�
   const bars = await page.$$eval(".reflen .bar", (b) => b.map((x) => x.getBoundingClientRect().width));
   assert(bars.length === 2 && bars[0] > 0 && Math.abs(bars[0] / bars[1] - 38 / 40) < 0.02, `แถบเทียบความยาวเบอร์ 2 วาดตามสัดส่วนจริง 38:40 (${bars.map((x) => Math.round(x)).join(":")})`);
   assert((await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)), "หน้าเบอร์บนมือถือไม่ล้นจอแนวนอน");
+  await page.close();
+}
+
+/* ---- หน้าสินค้ารายตระกูลของเครื่องมือ (products/tool-*.html) ---- */
+console.log("\n[ หน้าตระกูลเครื่องมือ ]");
+{
+  const LIB = await import(new URL("../_gen-lib.mjs", import.meta.url));
+  const rd = (f) => readFileSync(join(ROOT, f), "utf8");
+  const onDisk = readdirSync(join(ROOT, "products")).filter((f) => /^tool-[a-z0-9-]+\.html$/.test(f)).sort();
+  const want = TOOL_FAMILIES.map((f) => `tool-${f.slug}.html`).sort();
+  assert(want.length >= 20 && JSON.stringify(onDisk) === JSON.stringify(want), `หน้าตระกูลบนดิสก์ตรงกับ data/tool-families.json (${onDisk.length}/${want.length} หน้า)`);
+  const bad = [];
+  for (const f of TOOL_FAMILIES) {
+    const cat = LIB.DATA.categories.find((c) => c.id === f.cat), groups = cat ? LIB.mergeGroups(cat.groups) : [], gi = groups.findIndex((g) => g.th === f.group), g = groups[gi];
+    if (!g) { bad.push(f.slug + ": ไม่พบกลุ่มในข้อมูล"); continue; }
+    const h = rd(`products/tool-${f.slug}.html`), catPage = rd(`products/tools-${f.cat}.html`);
+    const rows = (h.match(/<tr[^>]*data-fam=/g) || []).length;
+    if (rows !== g.items.length) bad.push(`${f.slug}: ตาราง ${rows} แถว ข้อมูล ${g.items.length}`);
+    if (!g.items.every((x) => h.includes(`>${x.code.replace(/&/g, "&amp;")}</a>`))) bad.push(f.slug + ": รหัสในตารางไม่ครบ");
+    if (!h.includes(`href="tools-${f.cat}.html#g${gi}"`)) bad.push(f.slug + ": ไม่มีลิงก์กลับหมวดที่ถูกกลุ่ม");
+    if (!catPage.includes(`href="tool-${f.slug}.html"`)) bad.push(f.slug + ": หน้าหมวดไม่ลิงก์มา");
+    if (!h.includes(`<link rel="canonical" href="https://mtthardware.com/products/tool-${f.slug}.html">`) || !h.includes(`hreflang="en" href="https://mtthardware.com/en/products/tool-${f.slug}.html"`) || !existsSync(join(ROOT, "en/products", `tool-${f.slug}.html`))) bad.push(f.slug + ": canonical/hreflang/หน้าอังกฤษ");
+    if (/"offers"/.test(h)) bad.push(f.slug + ": มี offers ทั้งที่ไม่มีราคา");
+    if (!f.brand && /WYNNTOOLS|ตรา M\.T\.T\./.test((h.match(/<h1>[\s\S]*?<\/h1>/) || [""])[0])) bad.push(f.slug + ": h1 ใส่ตราที่ไม่ได้ระบุ");
+  }
+  assert(!bad.length, "หน้าตระกูลทุกหน้า: แถวและรหัสครบตามข้อมูล ลิงก์กับหน้าหมวดสองทาง มีฉบับอังกฤษ ไม่มีราคาปลอม" + (bad.length ? " → " + bad.slice(0, 4).join(" | ") : ""));
+  const titles = TOOL_FAMILIES.map((f) => (rd(`products/tool-${f.slug}.html`).match(/<title>([^<]*)/) || [])[1]);
+  assert(new Set(titles).size === titles.length && titles.every((t) => t && t.length <= 60), "หน้าตระกูลมี title ไม่ซ้ำกันและยาวไม่เกิน 60 ตัวอักษร");
+  const page = await newPage({ width: 390, height: 844 });
+  await page.goto(base + "/products/tool-adjustable-wrenches.html", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(300);
+  await page.locator(".qadd").first().click();
+  assert(!(await page.locator(".qbar").isHidden()) && (await page.getAttribute("table.tools td.code a", "href")).startsWith("https://line.me/R/oaMessage/"), "หน้าตระกูล: กดรหัสถามราคาทาง LINE ได้ และเพิ่มเข้ารายการขอราคาได้");
+  await page.click(".qtoggle"); await page.click(".qclear");
+  assert((await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)), "หน้าตระกูลบนมือถือไม่ล้นจอแนวนอน");
   await page.close();
 }
 

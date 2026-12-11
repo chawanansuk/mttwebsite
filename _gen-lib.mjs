@@ -9,6 +9,10 @@ import { readFileSync } from "fs";
 export const SITE = "https://mtthardware.com";
 export const DATA = JSON.parse(readFileSync("data/wynn-tools.json", "utf8"));
 
+/* หน้าสินค้ารายตระกูล (data/tool-families.json) — หน้าหมวดใช้ลิงก์ไปหา, _gen-tool-family-pages.mjs ใช้สร้างหน้า */
+export const FAMILIES = JSON.parse(readFileSync("data/tool-families.json", "utf8")).families;
+export const familyOf = (catId, groupTh) => FAMILIES.find((f) => f.cat === catId && f.group === groupTh) || null;
+
 export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const jstr = (s) => JSON.stringify(s);
 export const slug = (c) => String(c).replace(/\//g, "-");
@@ -149,8 +153,8 @@ export function rows(items, cols, brandTh = "WYNNTOOLS", groupTh = null) {
       const lead = xi === 0;
       const brand = x.brand === "MTT" ? "ตรา M.T.T." : brandTh;
       const brandEn = brand === "ตรา M.T.T." ? "M.T.T. brand" : brand;
-      const altTh = `${x.th}${oneSharedPic ? "" : " " + x.code} ${brand}`;
-      const altEn = `${x.en || x.th}${oneSharedPic || THAI_RE.test(x.code) ? "" : " " + x.code} ${brandEn}`;
+      const altTh = `${x.th}${oneSharedPic ? "" : " " + x.code} ${brand}`.trim();
+      const altEn = `${x.en || x.th}${oneSharedPic || THAI_RE.test(x.code) ? "" : " " + x.code} ${brandEn}`.trim();
       const ask = `สอบถามราคา ${x.code} ${x.th}${x.size ? " (" + x.size + ")" : ""}`;
       /* แสดงรูปที่ "แถวแรกที่ใช้ไฟล์นั้น" — โรงงานถ่ายรูปเดียวใช้หลายเบอร์ ถ้าวางทุกแถวจะกลายเป็น
          แถว 8 มม. โชว์รูปประแจ 19 มม. แต่ถ้าให้เฉพาะแถวหัวก็จะซ่อนรูปของแถวอื่นที่มีรูปของตัวเองทิ้ง */

@@ -1,0 +1,266 @@
+{
+ "_doc": "หน้าสินค้ารายตระกูลของเครื่องมือ (products/tool-<slug>.html) สร้างโดย _gen-tool-family-pages.mjs — cat + group ต้องตรงกับ id หมวดและชื่อกลุ่มไทย (หลัง mergeGroups) ใน data/wynn-tools.json; brand ว่าง = ไม่ระบุตรา (ห้ามใส่ตราที่ไม่ใช่ของสินค้านั้น); use_* = ใช้ทำอะไร/เลือกยังไง เป็นความรู้เครื่องมือทั่วไป ไม่ใช่ข้อมูลจากร้าน; ลบรายการออก = หน้านั้นถูกลบตอน gen",
+ "families": [
+  {
+   "slug": "mini-pliers",
+   "cat": "holding",
+   "group": "คีมมินิ 5 นิ้ว",
+   "name_en": "Mini pliers, 5 inch",
+   "brand": "WYNNTOOLS",
+   "use_th": "คีมขนาดเล็กยาว 125 มม. สำหรับงานละเอียดที่คีมขนาดปกติเข้าไม่ถึง เช่น งานอิเล็กทรอนิกส์ งานเครื่องประดับ และงานฝีมือ มีหลายทรงปากให้เลือกตามงานจับ ดัด หรือตัด",
+   "use_en": "Small 125 mm pliers for fine work that full-size pliers can't reach, such as electronics, jewellery and crafts. Several jaw shapes cover gripping, bending and cutting."
+  },
+  {
+   "slug": "mini-pliers-cushion-grip",
+   "cat": "holding",
+   "group": "คีมมินิ 5 นิ้ว ด้ามหุ้ม",
+   "name_en": "Mini pliers with cushion grip, 5 inch",
+   "brand": "WYNNTOOLS",
+   "use_th": "คีมมินิ 125 มม. รุ่นด้ามหุ้มสองสี หัวคีมชุบนิกเกิล ใช้กับงานละเอียดแบบเดียวกับรุ่นด้ามธรรมดา ด้ามหุ้มช่วยให้จับถนัดมือ",
+   "use_en": "125 mm mini pliers with two-colour cushion grips and nickel-plated heads. They do the same fine work as the plain-handle range, with a handle that is easier to hold."
+  },
+  {
+   "slug": "combination-cutting-pliers",
+   "cat": "holding",
+   "group": "คีมปากรวม / คีมตัด",
+   "name_en": "Combination and cutting pliers",
+   "brand": "WYNNTOOLS",
+   "use_th": "คีมปากรวมใช้จับ บิด และตัดลวดได้ในตัวเดียว เป็นคีมพื้นฐานของกล่องเครื่องมือ ส่วนคีมตัดปากเฉียงใช้ตัดลวดและสายไฟชิดผิวงาน",
+   "use_en": "Combination pliers grip, twist and cut wire in one tool, the basic pliers of any toolbox. Diagonal cutters trim wire and cable close to the work."
+  },
+  {
+   "slug": "long-nose-pliers",
+   "cat": "holding",
+   "group": "คีมปากแหลม / คีมปากจระเข้ / คีมปากแบน",
+   "name_en": "Long-nose, combination and flat-nose pliers",
+   "brand": "WYNNTOOLS",
+   "use_th": "คีมปากแหลมใช้จับชิ้นงานเล็กในที่แคบและดัดลวด คีมปากจระเข้ใช้จับและบิดงานทั่วไป คีมปากแบนแบบไม่มีฟันใช้จับงานที่ไม่อยากให้เป็นรอย",
+   "use_en": "Long-nose pliers hold small parts in tight spaces and bend wire. Combination pliers grip and twist in general work. Smooth flat-nose pliers hold parts you don't want to mark."
+  },
+  {
+   "slug": "circlip-pliers",
+   "cat": "holding",
+   "group": "คีมหนีบ/ถ่างแหวน และคีมตาไก่",
+   "name_en": "Circlip and grommet pliers",
+   "brand": "WYNNTOOLS",
+   "use_th": "คีมหนีบแหวนใช้ถอดใส่แหวนล็อกที่อยู่ในรู คีมถ่างแหวนใช้กับแหวนล็อกบนเพลา เลือกปากตรงหรือปากงอตามตำแหน่งที่เข้าถึงได้ ส่วนคีมตาไก่ใช้เจาะและย้ำตาไก่",
+   "use_en": "Internal circlip pliers fit and remove retaining rings in a bore; external ones work on rings on a shaft. Choose straight or bent tips by access. Grommet pliers punch and set eyelets."
+  },
+  {
+   "slug": "punch-pincer-pliers",
+   "cat": "holding",
+   "group": "คีมเจาะรู คีมถอนตะปู และคีมงานก่อสร้าง",
+   "name_en": "Punch pliers, pincers and construction pliers",
+   "brand": "WYNNTOOLS",
+   "use_th": "คีมเจาะรูใช้เจาะรูหนังและเข็มขัด คีมถอนตะปูใช้ถอนตะปูและตัดลวดชิดผิวงาน ส่วนคีมปากนกแก้วผูกลวดใช้กับงานผูกเหล็กก่อสร้าง",
+   "use_en": "Punch pliers make holes in leather and belts. Carpenters' pincers pull nails and cut wire flush. Tower pincers tie rebar wire on construction work."
+  },
+  {
+   "slug": "pipe-wrenches-clamps-vises",
+   "cat": "holding",
+   "group": "ประแจจับท่อ แคลมป์ และปากกาจับชิ้นงาน",
+   "name_en": "Pipe wrenches, clamps and bench vises",
+   "brand": "WYNNTOOLS",
+   "use_th": "ประแจจับท่อใช้ขันและคลายท่อเหล็กและข้อต่อ ซีแคลมป์ใช้หนีบชิ้นงานเข้าด้วยกันหรือยึดกับโต๊ะระหว่างทำงาน ปากกาจับชิ้นงานยึดติดโต๊ะสำหรับจับงานตัด เจาะ และตะไบ",
+   "use_en": "Pipe wrenches tighten and loosen steel pipe and fittings. G-clamps hold work together or down to a bench. Bench vises bolt to the bench to hold work for cutting, drilling and filing."
+  },
+  {
+   "slug": "adjustable-wrenches",
+   "cat": "wrenches",
+   "group": "ประแจเลื่อน",
+   "name_en": "Adjustable wrenches",
+   "brand": "WYNNTOOLS",
+   "use_th": "ประแจเลื่อนปรับความกว้างปากได้ ใช้แทนประแจปากตายหลายขนาดในตัวเดียว เหมาะกับงานประปา งานซ่อมทั่วไป และน็อตที่ไม่รู้ขนาดล่วงหน้า ขนาดเรียกตามความยาวด้าม",
+   "use_en": "An adjustable wrench has a jaw you can set, so one tool stands in for several open-end sizes. It suits plumbing, general repairs and nuts of unknown size. Sizes are given by overall length."
+  },
+  {
+   "slug": "combination-wrenches",
+   "cat": "wrenches",
+   "group": "ประแจปากตายแหวนข้าง",
+   "name_en": "Combination wrenches",
+   "brand": "WYNNTOOLS",
+   "use_th": "ประแจปากตายแหวนข้างมีปากตายด้านหนึ่งและแหวนอีกด้านในขนาดเดียวกัน ใช้ปากตายขันเร็ว แล้วใช้ด้านแหวนขันแน่น เพราะแหวนจับหัวน็อตได้รอบ",
+   "use_en": "A combination wrench has an open end and a ring end of the same size. Run the nut down with the open end, then tighten with the ring, which grips the nut all the way round."
+  },
+  {
+   "slug": "double-ring-wrenches",
+   "cat": "wrenches",
+   "group": "ประแจแหวนคู่",
+   "name_en": "Double offset ring wrenches",
+   "brand": "WYNNTOOLS",
+   "use_th": "ประแจแหวนคู่มีแหวนสองขนาดในด้ามเดียว แหวนจับหัวน็อตได้รอบจึงออกแรงได้มาก คอเอนช่วยให้เข้าถึงน็อตที่อยู่ต่ำกว่าผิวงาน",
+   "use_en": "A double ring wrench has two ring sizes on one handle. The ring grips the nut all round, so you can apply more force, and the offset reaches nuts set below the surface."
+  },
+  {
+   "slug": "l-type-ratchet-wrenches",
+   "cat": "wrenches",
+   "group": "ประแจบล็อกตัวแอล และประแจแหวนฟรี",
+   "name_en": "L-type and ratchet wrenches",
+   "brand": "WYNNTOOLS",
+   "use_th": "ประแจบล็อกตัวแอลใช้ขันน็อตในที่แคบ ประแจแหวนฟรีขันต่อเนื่องได้โดยไม่ต้องยกประแจออกจากหัวน็อต ส่วนรุ่นพับได้ปรับมุมหัวเพื่อเข้าที่แคบ",
+   "use_en": "L-type socket wrenches turn nuts in tight spots. Ratchet ring wrenches keep turning without lifting off the nut, and the flexible-head versions angle the head to reach awkward places."
+  },
+  {
+   "slug": "sockets",
+   "cat": "wrenches",
+   "group": "ลูกบล็อก และประแจเลื่อนคอม้า",
+   "name_en": "Sockets and large-opening wrench",
+   "brand": "WYNNTOOLS",
+   "use_th": "ลูกบล็อกใช้คู่กับด้ามบล็อกหรือด้ามฟรี ลูกสั้นใช้กับน็อตทั่วไป ลูกยาวใช้กับน็อตที่อยู่ลึกหรือมีเกลียวยื่น ส่วนประแจเลื่อนคอม้าใช้กับน็อตและข้อต่อขนาดใหญ่",
+   "use_en": "Sockets fit a socket handle or ratchet. Standard sockets suit ordinary nuts; deep sockets reach recessed nuts or ones on a long thread. The large-opening wrench handles big nuts and fittings."
+  },
+  {
+   "slug": "socket-handles-extensions",
+   "cat": "wrenches",
+   "group": "ด้ามบล็อก ข้อต่อ และประแจหกเหลี่ยม",
+   "name_en": "Socket handles, extensions and hex keys",
+   "brand": "WYNNTOOLS",
+   "use_th": "ด้ามบล็อก ข้อต่อ และข้ออ่อน ใช้ต่อกับลูกบล็อกเพื่อเข้าถึงน็อตที่อยู่ลึกหรือเอียง ส่วนประแจตัว Y และชุดประแจพับหกเหลี่ยมรวมหลายขนาดไว้ในตัวเดียว",
+   "use_en": "Handles, extension bars and universal joints connect to sockets to reach nuts that are deep or at an angle. Y-type wrenches and folding hex key sets put several sizes in one tool."
+  },
+  {
+   "slug": "impact-screwdrivers",
+   "cat": "screwdrivers",
+   "group": "ไขควงตอก และไขควงแม่เหล็ก",
+   "name_en": "Impact and magnetic screwdrivers",
+   "brand": "WYNNTOOLS",
+   "use_th": "ไขควงตอกมีแกนทะลุด้าม ใช้ค้อนตอกท้ายด้ามเพื่อคลายสกรูที่ติดแน่นได้ ปลายแม่เหล็กช่วยจับสกรูไม่ให้หล่น",
+   "use_en": "A go-through screwdriver has a shaft running the length of the handle, so you can strike the end with a hammer to free a stuck screw. The magnetic tip holds the screw."
+  },
+  {
+   "slug": "interchangeable-screwdriver-sets",
+   "cat": "screwdrivers",
+   "group": "ชุดไขควงเปลี่ยนหัว และไขควงพับพกพา",
+   "name_en": "Interchangeable-bit and folding screwdriver sets",
+   "brand": "WYNNTOOLS",
+   "use_th": "ชุดไขควงเปลี่ยนหัวรวมหัวแฉก หัวแบน และหัวพิเศษไว้ในด้ามเดียว ประหยัดที่และพกพาสะดวก เหมาะกับงานซ่อมในบ้านและงานนอกสถานที่",
+   "use_en": "Interchangeable-bit sets put Phillips, slotted and special tips on one handle. They save space and travel well, for home repairs and work on site."
+  },
+  {
+   "slug": "precision-screwdriver-sets",
+   "cat": "screwdrivers",
+   "group": "ชุดไขควงซ่อมอิเล็กทรอนิกส์ / นาฬิกา / มือถือ",
+   "name_en": "Precision screwdriver sets for electronics",
+   "brand": "WYNNTOOLS",
+   "use_th": "ชุดไขควงขนาดเล็กสำหรับสกรูของมือถือ นาฬิกา แว่นตา และอุปกรณ์อิเล็กทรอนิกส์ มีหัว Torx หัวแฉกเล็ก และหัวพิเศษที่ไขควงทั่วไปไม่มี",
+   "use_en": "Small screwdriver sets for the screws in phones, watches, glasses and electronics, with Torx, small Phillips and special tips that ordinary screwdrivers lack."
+  },
+  {
+   "slug": "screw-extractors",
+   "cat": "screwdrivers",
+   "group": "ดอกถอนเกลียว และหัวไขควงดอกสว่าน",
+   "name_en": "Screw extractors and driver bits",
+   "brand": "WYNNTOOLS",
+   "use_th": "ดอกถอนเกลียวซ้ายใช้ถอนสกรู น็อต หรือท่อที่หัวขาดหรือเกลียวรูด โดยหมุนทวนเข็มให้ดอกกัดและพาชิ้นที่ขาดออกมา ส่วนหัวไขควงดอกสว่านใช้กับสว่านไฟฟ้า",
+   "use_en": "Left-hand extractors remove screws, bolts or pipe with a snapped head or stripped thread: turned anticlockwise, they bite and wind the broken piece out. Driver bits fit a power drill."
+  },
+  {
+   "slug": "engine-service-tools",
+   "cat": "automotive",
+   "group": "เครื่องมือซ่อมเครื่องยนต์",
+   "name_en": "Engine service tools",
+   "brand": "WYNNTOOLS",
+   "use_th": "เครื่องมือเฉพาะทางสำหรับงานซ่อมเครื่องยนต์ เช่น ถ้วยถอดกรองน้ำมันเครื่อง ลานรัดแหวนลูกสูบ ตัวถอดสปริงโช๊ค และบล็อกถอดหัวเทียน",
+   "use_en": "Specialist tools for engine work: oil filter cup wrenches, piston ring compressors, coil spring compressors and spark plug sockets."
+  },
+  {
+   "slug": "bolt-cutters",
+   "cat": "cutting",
+   "group": "กรรไกรตัดเหล็กเส้น",
+   "name_en": "Bolt cutters",
+   "brand": "WYNNTOOLS",
+   "use_th": "กรรไกรตัดเหล็กเส้นใช้ตัดเหล็กเส้น โซ่ และสลักเกลียว ด้ามยาวช่วยทดแรง รุ่นที่ยาวกว่าตัดเหล็กเส้นขนาดใหญ่กว่าได้",
+   "use_en": "Bolt cutters cut rebar, chain and bolts. The long handles multiply your force, and the longer models cut thicker bar."
+  },
+  {
+   "slug": "cable-cutters",
+   "cat": "cutting",
+   "group": "กรรไกรตัดสายเคเบิล",
+   "name_en": "Cable cutters",
+   "brand": "WYNNTOOLS",
+   "use_th": "กรรไกรตัดสายเคเบิลใช้ตัดสายเคเบิลตีเกลียวและสายเคเบิลอลูมิเนียม ไม่ใช้ตัดเหล็กเส้นหรือเหล็กกล้า เลือกความยาวตามขนาดสายที่ต้องตัด",
+   "use_en": "Cable cutters cut stranded cable and aluminium cable. They are not for rebar or steel. Choose the length by the size of cable you need to cut."
+  },
+  {
+   "slug": "pvc-pipe-cutters",
+   "cat": "cutter",
+   "group": "กรรไกรตัดท่อ PVC ออโต้",
+   "name_en": "PVC pipe cutters",
+   "brand": "WYNNTOOLS",
+   "use_th": "กรรไกรตัดท่อ PVC ตัดท่อได้เรียบและตรงโดยไม่มีขี้เลื่อย เร็วกว่าใช้เลื่อย เลือกรุ่นตามเส้นผ่านศูนย์กลางท่อใหญ่สุดที่ต้องตัด",
+   "use_en": "PVC pipe cutters make a clean, square cut with no sawdust, faster than a saw. Choose the model by the largest pipe diameter you need to cut."
+  },
+  {
+   "slug": "hss-twist-drills",
+   "cat": "cutter",
+   "group": "ดอกสว่านไฮสปีดเจาะเหล็ก",
+   "name_en": "HSS twist drill bits",
+   "brand": "WYNNTOOLS",
+   "use_th": "ดอกสว่านไฮสปีดใช้เจาะโลหะ เช่น เหล็กคาร์บอน ทองแดง และสแตนเลส ใช้ได้กับสว่านมือและสว่านแท่น เลือกขนาดตามรูที่ต้องการ",
+   "use_en": "High-speed steel bits drill metal such as carbon steel, copper and stainless steel, in a hand drill or a drill press. Choose the size by the hole you need."
+  },
+  {
+   "slug": "hss-hole-saws",
+   "cat": "cutter",
+   "group": "โฮลซอว์เจาะเหล็ก เหล็กไฮสปีด",
+   "name_en": "HSS hole saws",
+   "brand": "WYNNTOOLS",
+   "use_th": "โฮลซอว์ใช้เจาะรูขนาดใหญ่บนแผ่นเหล็กหรืออลูมิเนียม สำหรับงานเดินท่อ ร้อยสายไฟ และติดตั้งอุปกรณ์ ใช้คู่กับสว่าน",
+   "use_en": "Hole saws cut large holes in steel or aluminium sheet for pipe runs, cable entry and fittings. They are used in a drill."
+  },
+  {
+   "slug": "putty-knives",
+   "cat": "striking",
+   "group": "เกรียงโป๊วสี",
+   "name_en": "Putty knives",
+   "brand": "WYNNTOOLS",
+   "use_th": "เกรียงโป๊วสีใช้ปาดสีโป๊วอุดรอยร้าว และขูดสีเก่าหรือคราบออกจากผิวงาน เลือกหน้ากว้างตามพื้นที่ที่ทำ",
+   "use_en": "Putty knives spread filler into cracks and scrape old paint or residue off a surface. Choose the blade width by the area you are working on."
+  },
+  {
+   "slug": "silver-lion-padlocks",
+   "cat": "padlock",
+   "group": "กุญแจสิงห์เงินระบบลูกปืน",
+   "name_en": "Silver Lion ball-bearing padlocks",
+   "brand": "ตรา M.T.T.",
+   "use_th": "กุญแจคล้องตรา M.T.T. รุ่นสิงห์เงิน ระบบลูกปืนคู่ สำหรับประตูบ้าน ประตูรั้ว โกดัง และตู้ เลือกขนาดตามห่วงที่จะคล้อง และเลือกคอยาวเมื่อห่วงสองข้างอยู่ห่างกัน",
+   "use_en": "M.T.T. Silver Lion padlocks with double ball-bearing locking, for doors, gates, warehouses and cabinets. Choose the size by the hasp, and a long shackle when the two staples are far apart."
+  },
+  {
+   "slug": "gold-lion-padlocks",
+   "cat": "padlock",
+   "group": "กุญแจสิงห์ทองระบบลูกปืน ไส้ทองเหลืองแท้",
+   "name_en": "Gold Lion ball-bearing padlocks, brass cylinder",
+   "brand": "ตรา M.T.T.",
+   "use_th": "กุญแจคล้องตรา M.T.T. รุ่นสิงห์ทอง ระบบลูกปืนคู่ ไส้กุญแจทองเหลืองแท้ซึ่งทนความชื้นได้ดี มีทั้งคอสั้นและคอยาว",
+   "use_en": "M.T.T. Gold Lion padlocks with double ball-bearing locking and a solid brass cylinder, which copes well with damp. Short and long shackle."
+  },
+  {
+   "slug": "heng-brass-padlocks",
+   "cat": "padlock",
+   "group": "กุญแจห่วงเฮงทองเหลืองแผง 84",
+   "name_en": "Heng solid brass padlocks on cards (84 series)",
+   "brand": "",
+   "use_th": "กุญแจห่วงตัวทองเหลืองแท้แบบแผง ตัวกุญแจไม่เป็นสนิมแดง เหมาะกับประตูรั้วและจุดที่โดนฝน แบบแผงแขวนโชว์หน้าร้านได้",
+   "use_en": "Carded solid brass padlocks. The body does not get red rust, so they suit gates and places exposed to rain, and the cards hang on a shop display."
+  },
+  {
+   "slug": "lucky-brass-plated-padlocks",
+   "cat": "padlock",
+   "group": "กุญแจห่วงลัคกี้ทองเหลืองชุบ",
+   "name_en": "Lucky brass-plated padlocks",
+   "brand": "",
+   "use_th": "กุญแจห่วงตัวเหล็กชุบทองเหลือง เหมาะกับงานในร่ม เช่น ตู้ ลิ้นชัก และห้องเก็บของ มีทั้งคอสั้นและคอยาว",
+   "use_en": "Brass-plated steel padlocks for indoor use such as cabinets, drawers and store rooms. Short and long shackle."
+  },
+  {
+   "slug": "heng-black-steel-padlocks",
+   "cat": "padlock",
+   "group": "กุญแจห่วงเฮงสปริงเหล็กสีดำ",
+   "name_en": "Heng black steel spring padlocks",
+   "brand": "",
+   "use_th": "กุญแจห่วงตัวเหล็กสีดำ ระบบล็อกแบบสปริง ใช้คล้องประตู ตู้ และกล่องเครื่องมือ มีทั้งคอสั้นและคอยาว",
+   "use_en": "Black steel padlocks with spring locking, for doors, cabinets and toolboxes. Short and long shackle."
+  }
+ ]
+}
