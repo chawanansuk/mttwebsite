@@ -8,7 +8,7 @@ import { bakeChrome } from "./_chrome.mjs";
 
 const SITE = "https://mtthardware.com";
 
-import { PINS, packStr, packMin, packCell, priceTableOne, stockBadge, originStrip, offerFor, brandRef } from "./_gen-pins-lib.mjs";
+import { PINS, packStr, packMin, packCell, priceTableOne, stockBadge, originStrip, offerFor, brandRef, relatedForSize } from "./_gen-pins-lib.mjs";
 
 /* FAQ เฉพาะเบอร์ 2 ข้อ (จาก data/pins.json ล้วน ไม่มีตัวเลขเดา): วิธีบรรจุ/หน่วยที่แบ่งซื้อได้ และความหนาลวดเทียบเบอร์ถัดไป */
 const UNIT_TH = { packet: "ซอง", bunch: "พวง 12 ตัว", gross: "กุรุส 144 ตัว", box: "ยกกล่อง" };
@@ -53,6 +53,33 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 const jstr = (s) => JSON.stringify(s);
 const MAXMM = 85;
 
+/* ความยาวเทียบของใกล้ตัว: แถบสองแถบตามสัดส่วนจริง (สเกล 0–90 มม.) + ประโยคบอกว่าใกล้เคียง/ยาวกว่า/สั้นกว่า
+   ของอ้างอิงและขนาดมาตรฐานอยู่ใน data/pins.json (ref_*) */
+const REF_MAX = 90;
+function refBlock(p) {
+  const d = p.mm - p.ref_mm, gap = Math.round(Math.abs(d));
+  const near = Math.abs(d) <= 1.5 || p.ref_approx;
+  const th = near ? `เบอร์ ${p.no} ยาว ${p.mm} มม. ใกล้เคียงกับ${p.ref_th} (${p.ref_note_th})`
+    : `เบอร์ ${p.no} ยาว ${p.mm} มม. ${d > 0 ? "ยาวกว่า" : "สั้นกว่า"}${p.ref_th} (${p.ref_note_th}) ราว ${gap} มม.`;
+  const en = near ? `Size ${p.no} is ${p.mm} mm long, close to ${p.ref_en} (${p.ref_note_en}).`
+    : `Size ${p.no} is ${p.mm} mm long, about ${gap} mm ${d > 0 ? "longer" : "shorter"} than ${p.ref_en} (${p.ref_note_en}).`;
+  const bar = (cls, mm, lth, len) => `        <div class="reflen-row${cls}"><span class="lb" data-th="${esc(lth)}" data-en="${esc(len)}">${esc(lth)}</span><span class="bar" style="width:${(mm / REF_MAX * 100).toFixed(1)}%"></span></div>`;
+  return `    <h2 class="sec-h" data-th="เบอร์ ${p.no} ยาวแค่ไหน เทียบกับของใกล้ตัว" data-en="How long is size ${p.no}, next to something familiar">เบอร์ ${p.no} ยาวแค่ไหน เทียบกับของใกล้ตัว</h2>
+    <p class="pin-prose" data-th="${esc(th)}" data-en="${esc(en)}">${esc(th)}</p>
+    <div class="reflen" aria-hidden="true">
+${bar(" me", p.mm, `เข็มกลัดเบอร์ ${p.no} · ${p.mm} มม.`, `Size ${p.no} pin · ${p.mm} mm`)}
+${bar("", p.ref_mm, `${p.ref_th} · ${p.ref_note_th}`, `${p.ref_en.replace(/^(a|an|the) /, "").replace(/^./, (c) => c.toUpperCase())} · ${p.ref_note_en}`)}
+    </div>
+    <p class="reflen-note" data-th="แถบแสดงสัดส่วนความยาวเทียบกัน ไม่ใช่ขนาดจริงบนหน้าจอ ความยาวเข็มเป็นค่าประมาณ ±2–3 มม." data-en="The bars show relative length, not actual size on screen. Pin length is approximate, ±2–3 mm.">แถบแสดงสัดส่วนความยาวเทียบกัน ไม่ใช่ขนาดจริงบนหน้าจอ ความยาวเข็มเป็นค่าประมาณ ±2–3 มม.</p>
+
+    <h2 class="sec-h" data-th="ผ้าและวัสดุที่เหมาะกับเบอร์ ${p.no}" data-en="Fabric and material that suit size ${p.no}">ผ้าและวัสดุที่เหมาะกับเบอร์ ${p.no}</h2>
+    <p class="pin-prose" data-th="${esc(p.fit_th)}" data-en="${esc(p.fit_en)}">${esc(p.fit_th)}</p>
+
+    <h2 class="sec-h" data-th="เบอร์ ${p.no} หรือเบอร์ข้างเคียง เลือกยังไง" data-en="Size ${p.no} or the next one: how to choose">เบอร์ ${p.no} หรือเบอร์ข้างเคียง เลือกยังไง</h2>
+    <p class="pin-prose" data-th="${esc(p.swap_th)}" data-en="${esc(p.swap_en)}">${esc(p.swap_th)}</p>
+`;
+}
+
 function neighbors(i) {
   if (i === 0) return [0, 1, 2];
   if (i === PINS.length - 1) return [i - 2, i - 1, i];
@@ -68,6 +95,10 @@ function pageHTML(p, i) {
   const url = `${SITE}/products/safety-pins-${p.no}.html`;
   const near = neighbors(i);
   const lineMsg = `สอบถามราคา เข็มกลัดซ่อนปลาย เบอร์ ${p.no} (${p.mm} มม.) ยกกล่อง/แบ่งขาย`;
+  /* ชื่อเรียกอื่นของเบอร์นี้ (เบอร์จิ๋ว, 2/0, เข็มกลัดยักษ์ ฯลฯ) ใส่ในย่อหน้าแรก — คนค้นด้วยชื่อพวกนี้ */
+  const aka = p.aka_th && p.aka_th !== "—";
+  const leadTh = `เหล็กสปริงชุบนิกเกิล ปลายซ่อนในฝาครอบ ไม่ทิ่มมือ${aka ? ` เรียกกันอีกชื่อว่า ${p.aka_th}` : ""} — กลุ่มที่ใช้บ่อย: ${p.groups_th} ขายยกกล่องราคาส่ง แบ่งขายพวง/กุรุสได้`;
+  const leadEn = `Nickel-plated spring steel with a capped point${aka ? `, also called "${p.aka_en}"` : ""} — popular with ${p.groups_en}. Wholesale by the box, split by dozen or gross.`;
 
   const faq = [
     [`เข็มกลัดเบอร์ ${p.no} ยาวกี่เซน?`, `ยาวประมาณ ${p.cm} ซม. (${p.mm} มม. / ${p.inch}) วัดจากหัวฝาถึงปลายขดสปริง — ผู้ผลิตแต่ละเจ้าอาจต่างกัน ±2–3 มม.`,
@@ -169,7 +200,7 @@ ${faqSchema}
     <nav class="crumbs" aria-label="breadcrumb"><a href="/" data-th="หน้าแรก" data-en="Home">หน้าแรก</a> › <a href="safety-pins.html" data-th="เข็มกลัดซ่อนปลาย" data-en="Safety pins">เข็มกลัดซ่อนปลาย</a> › <span data-th="เบอร์ ${p.no}" data-en="Size ${p.no}">เบอร์ ${p.no}</span></nav>
     <span class="eyebrow" data-th="เข็มกลัดซ่อนปลาย · ขายส่งทั่วไทย" data-en="Safety pins · Wholesale nationwide">เข็มกลัดซ่อนปลาย · ขายส่งทั่วไทย</span>
     <h1 data-th="เข็มกลัดซ่อนปลาย เบอร์ ${p.no} ขนาด ${p.mm} มม." data-en="Safety pin size ${p.no} — ${p.mm} mm">เข็มกลัดซ่อนปลาย เบอร์ ${p.no} ขนาด ${p.mm} มม.</h1>
-    <p class="muted" style="margin:0;max-width:640px" data-th="${esc(`เหล็กสปริงชุบนิกเกิล ปลายซ่อนในฝาครอบ ไม่ทิ่มมือ — กลุ่มที่ใช้บ่อย: ${p.groups_th} ขายยกกล่องราคาส่ง แบ่งขายพวง/กุรุสได้`)}" data-en="${esc(`Nickel-plated spring steel with a capped point — popular with ${p.groups_en}. Wholesale by the box, split by dozen or gross.`)}">เหล็กสปริงชุบนิกเกิล ปลายซ่อนในฝาครอบ ไม่ทิ่มมือ — กลุ่มที่ใช้บ่อย: ${esc(p.groups_th)} ขายยกกล่องราคาส่ง แบ่งขายพวง/กุรุสได้</p>
+    <p class="muted" style="margin:0;max-width:640px" data-th="${esc(leadTh)}" data-en="${esc(leadEn)}">${esc(leadTh)}</p>
     <div class="trust">
       <span class="badge" data-th="นับจำนวนจริง ไม่ชั่ง" data-en="Counted, not weighed">นับจำนวนจริง ไม่ชั่ง</span>
       <span class="badge" data-th="แบ่งขาย พวง/กุรุส/กล่อง" data-en="Dozen / gross / box">แบ่งขาย พวง/กุรุส/กล่อง</span>
@@ -211,6 +242,7 @@ ${priceTableOne(p, `เข็มกลัดเบอร์ ${p.no}`)}
 ${useList}
     </ul>
 
+${refBlock(p)}
     <h2 class="sec-h" data-th="เปรียบเทียบกับเบอร์ใกล้เคียง" data-en="Compare with nearby sizes">เปรียบเทียบกับเบอร์ใกล้เคียง</h2>
     <div class="tblwrap" tabindex="0" role="region" aria-label="เปรียบเทียบกับเบอร์ใกล้เคียง" data-th-aria-label="เปรียบเทียบกับเบอร์ใกล้เคียง" data-en-aria-label="Compare with nearby sizes">
       <table class="cmp">
@@ -226,6 +258,8 @@ ${compareRows}
     <div class="faq">
 ${faqHTML}
     </div>
+
+${relatedForSize(p.no)}
 
     <div class="cta-band">
       <div>

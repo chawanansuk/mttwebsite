@@ -411,6 +411,46 @@ console.log("\n[ ตารางแบบจัดตระกูล + ช่อ
   await page.close();
 }
 
+/* ---- เข็มกลัด: เนื้อหาเฉพาะเบอร์ รูปในหน้าตามการใช้งาน และลิงก์ภายในของกลุ่ม ---- */
+console.log("\n[ เข็มกลัด: เนื้อหาเฉพาะเบอร์ + รูป + ลิงก์ภายใน ]");
+{
+  const rd = (f) => readFileSync(join(ROOT, f), "utf8");
+  const PINS = JSON.parse(rd("data/pins.json")).sizes, by = Object.fromEntries(PINS.map((p) => [p.no, p]));
+  /* ตัวเลขที่ข้อความ fit/swap อ้างถึงเบอร์อื่น ต้องตรงกับข้อมูลของเบอร์นั้น (กันแก้ pins.json แล้วข้อความค้างเลขเก่า) */
+  const wrong = [];
+  for (const p of PINS) {
+    for (const m of (p.fit_th + " " + p.swap_th).matchAll(/เบอร์ (\d+) \((\d+) มม\.(?: ลวด ([\d.]+) มม\.)?\)/g)) {
+      const q = by[m[1]]; if (!q || q.mm !== Number(m[2]) || (m[3] && q.wire !== m[3])) wrong.push(`${p.no}: ${m[0]}`);
+    }
+    for (const m of (p.fit_en + " " + p.swap_en).matchAll(/size (\d+) \((\d+) mm(?:, ([\d.]+) mm wire)?\)/g)) {
+      const q = by[m[1]]; if (!q || q.mm !== Number(m[2]) || (m[3] && q.wire !== m[3])) wrong.push(`${p.no} EN: ${m[0]}`);
+    }
+    for (const m of p.swap_th.matchAll(/เบอร์ (\d+)[^เ]*?กล่องละ ([\d,]+) ตัว/g)) {
+      const q = by[m[1]]; if (!q || q.pack.min !== Number(m[2].replace(/,/g, ""))) wrong.push(`${p.no}: ${m[0]}`);
+    }
+  }
+  assert(PINS.every((p) => p.ref_mm > 0 && p.ref_th && p.ref_en && p.fit_th && p.fit_en && p.swap_th && p.swap_en) && !wrong.length,
+    "ทุกเบอร์มีข้อความเทียบขนาด/ผ้าที่เหมาะ/เลือกเบอร์ข้างเคียง และตัวเลขที่อ้างเบอร์อื่นตรงกับ pins.json" + (wrong.length ? " → " + wrong.slice(0, 4).join(" | ") : ""));
+  const noBlock = PINS.filter((p) => { const h = rd(`products/safety-pins-${p.no}.html`); return !(h.includes('class="reflen"') && h.includes(p.fit_th.slice(0, 30)) && h.includes('id="read-next"')); }).map((p) => p.no);
+  assert(!noBlock.length, "หน้าเบอร์ทั้ง 10 หน้ามีแถบเทียบความยาว เนื้อหาเฉพาะเบอร์ และบล็อกอ่านต่อ" + (noBlock.length ? " → " + noBlock.join(", ") : ""));
+  const mainOf = (f) => rd(f).replace(/<!--chrome:header-->[\s\S]*?<!--\/chrome:header-->|<!--chrome:footer-->[\s\S]*?<!--\/chrome:footer-->/g, "");
+  const USE = ["running", "tags", "diaper", "canvas"].map((n) => `safety-pins-${n}.html`);
+  const noImg = [...USE, "safety-pins-wholesale.html", "safety-pins-lion-brand.html"].filter((f) => !/<img\b[^>]*assets\/img\/products\/[^"]+\.webp/.test(mainOf("products/" + f)));
+  assert(!noImg.length, "หน้าเข็มกลัดตามการใช้งาน หน้าขายส่ง และหน้าตราสิงโต มีรูปสินค้าทุกหน้า" + (noImg.length ? " → " + noImg.join(", ") : ""));
+  const lonely = USE.flatMap((f) => USE.filter((g) => g !== f && !mainOf("products/" + f).includes(`href="${g}"`)).map((g) => `${f}→${g}`));
+  assert(!lonely.length, "หน้าเข็มกลัดตามการใช้งานลิงก์หากันครบ" + (lonely.length ? " → " + lonely.slice(0, 4).join(", ") : ""));
+  const pinPages = readdirSync(join(ROOT, "products")).filter((f) => /^safety-pins.*\.html$/.test(f));
+  const few = ["which-safety-pin-size", "safety-pins-how-many-boxes", "how-to-pin-race-bib", "race-kit-bib-pickup-checklist", "lion-pins-direct-or-reseller"]
+    .map((a) => [a, pinPages.filter((f) => mainOf("products/" + f).includes(`articles/${a}.html`)).length]).filter(([a, n]) => n < 2);
+  assert(!few.length, "บทความเข็มกลัดทุกชิ้นมีหน้าเข็มกลัดลิงก์เข้าอย่างน้อย 2 หน้า" + (few.length ? " → " + few.map((x) => x.join(":")).join(", ") : ""));
+  const page = await newPage({ width: 390, height: 844 });
+  await page.goto(base + "/products/safety-pins-2.html", { waitUntil: "domcontentloaded" });
+  const bars = await page.$$eval(".reflen .bar", (b) => b.map((x) => x.getBoundingClientRect().width));
+  assert(bars.length === 2 && bars[0] > 0 && Math.abs(bars[0] / bars[1] - 38 / 40) < 0.02, `แถบเทียบความยาวเบอร์ 2 วาดตามสัดส่วนจริง 38:40 (${bars.map((x) => Math.round(x)).join(":")})`);
+  assert((await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)), "หน้าเบอร์บนมือถือไม่ล้นจอแนวนอน");
+  await page.close();
+}
+
 /* ---- ค้นหาเครื่องมือข้ามหมวด + รายการขอราคาหลายรหัส ---- */
 console.log("\n[ ค้นหาข้ามหมวด + รายการขอราคา ]");
 {
@@ -506,7 +546,7 @@ console.log("\n[ ข้อมูลเข็มกลัด data/pins.json ]");
   assert(brandPage.includes(`"@type": "Brand"`) && brandPage.includes(`"@id": "${L.BRAND.id}"`), "หน้าแบรนด์มี Brand schema พร้อม @id");
   assert(read("index.html").includes(`"brand": { "@id": "${L.BRAND.id}" }`) || read("index.html").includes(`"brand": {"@id": "${L.BRAND.id}"}`), "Store schema หน้าแรกอ้าง Brand ตราสิงโต");
   for (const f of ["products/safety-pins.html", "products/safety-pins-wholesale.html", "products/safety-pins-running.html", "products/safety-pins-lion-brand.html"])
-    assert(L.fillPinMarkers(read(f), { base: "../", from: "x" }).replace(/\(จากหน้า[^)]*\)/g, "") === read(f).replace(/\(จากหน้า[^)]*\)/g, ""), `${f} ตรง data/pins.json (ไม่ค้างเวอร์ชันเก่า)`);
+    assert(L.fillPinMarkers(read(f), { base: "../", from: "x", page: f.split("/").pop() }).replace(/\(จากหน้า[^)]*\)/g, "") === read(f).replace(/\(จากหน้า[^)]*\)/g, ""), `${f} ตรง data/pins.json (ไม่ค้างเวอร์ชันเก่า)`);
   /* ท่อราคาทำงานเมื่อมีข้อมูล (ทดสอบด้วยค่าสมมติในหน่วยความจำ ไม่แตะไฟล์) */
   const fake = { ...L.PINS[4], price: { box: 500, gross: null, bunch: null, packet: null }, tier: { min_boxes: 10, box: 450 }, in_stock: true };
   const t = L.priceTableOne(fake, "ทดสอบ");

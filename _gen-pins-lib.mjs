@@ -213,9 +213,99 @@ export function offerFor(p, url) {
   return o;
 }
 
+/* ---------- รูปประกอบของหน้าตามการใช้งาน (<!--pins:figs-->) ----------
+   หน้าพวกนี้เดิมไม่มีรูปเลย — ใช้รูปเบอร์ที่มีอยู่ (pin-<เบอร์>.webp) กดแล้วไปหน้าเบอร์นั้น
+   ถ้าร้านส่งรูปใช้งานจริงมา เปลี่ยนที่ PAGE_FIGS ที่เดียว */
+const IMG = (base, f) => `${base}assets/img/products/${f}`;
+const PAGE_FIGS = {
+  "safety-pins-running.html": { pins: ["0", "2"] },
+  "safety-pins-tags.html": { pins: ["000", "00"] },
+  "safety-pins-diaper.html": { pins: ["4"] },
+  "safety-pins-canvas.html": { pins: ["5", "6", "7"] },
+  "safety-pins-wholesale.html": { wide: ["safety-pin-sizes", 1535, 1024, "เข็มกลัดซ่อนปลาย ตราสิงโต ครบ 10 เบอร์ 000–7 เรียงจากเล็กไปใหญ่ พร้อมความยาวและขนาดลวด", "Lion-brand safety pins in all ten sizes, 000 to 7, smallest to largest, with length and wire gauge", "ครบ 10 เบอร์ 000–7 ยาว 19–85 มม.", "All ten sizes, 000 to 7, 19–85 mm"] },
+  "safety-pins-lion-brand.html": { posters: [
+    ["safety-pins-hero", "เข็มกลัดซ่อนปลาย ตราสิงโต 10 ขนาด 19–85 มม. เทียบเบอร์ 000 เบอร์ 1 เบอร์ 4 และเบอร์ 7", "Lion-brand safety pins, ten sizes from 19 to 85 mm: sizes 000, 1, 4 and 7 side by side", "10 ขนาด ตั้งแต่เบอร์ 000 ถึงเบอร์ 7", "Ten sizes, 000 to 7"],
+    ["safety-pin-wire", "ขนาดลวดของเข็มกลัดซ่อนปลาย ตราสิงโต ตั้งแต่ 0.65 มม. ของเบอร์ 000 ถึง 1.35 มม. ของเบอร์ 7", "Wire gauge of Lion-brand safety pins, from 0.65 mm on size 000 to 1.35 mm on size 7", "ลวดหนาขึ้นตามเบอร์ 0.65–1.35 มม.", "Wire gets heavier with size, 0.65–1.35 mm"],
+  ] },
+};
+export function figsHTML(page, base = "../") {
+  const c = PAGE_FIGS[page];
+  if (!c) throw new Error(`pins:figs — ไม่มีรายการรูปของ ${page}`);
+  const fig = (cls, href, src, srcset, w, h, altTh, altEn, capTh, capEn) => {
+    const img = `<img src="${src}"${srcset} alt="${esc(altTh)}" data-th-alt="${esc(altTh)}" data-en-alt="${esc(altEn)}" width="${w}" height="${h}" loading="lazy">`;
+    return `      <figure class="pinfig${cls}">${href ? `<a href="${href}">${img}</a>` : img}<figcaption ${bi(capTh, capEn)}</figcaption></figure>`;
+  };
+  const out = [];
+  for (const no of c.pins || []) {
+    const p = bySize(no);
+    out.push(fig("", `safety-pins-${no}.html`, IMG(base, `pin-${no}.webp`), "", 450, 600,
+      `เข็มกลัดซ่อนปลาย เบอร์ ${no} ยาว ${p.mm} มม. ลวด ${p.wire} มม.`, `Safety pin size ${no}, ${p.mm} mm long on ${p.wire} mm wire`,
+      `เบอร์ ${no} · ${p.mm} มม.`, `Size ${no} · ${p.mm} mm`));
+  }
+  if (c.wide) {
+    const [f, w, h, altTh, altEn, capTh, capEn] = c.wide;
+    out.push(fig(" wide", "", IMG(base, f + ".webp"), ` srcset="${IMG(base, f + "-sm.webp")} 768w, ${IMG(base, f + ".webp")} ${w}w" sizes="(max-width:760px) calc(100vw - 44px), 720px"`, w, h, altTh, altEn, capTh, capEn));
+  }
+  for (const [f, altTh, altEn, capTh, capEn] of c.posters || []) {
+    out.push(fig(" poster", "", IMG(base, f + "-sm.webp"), ` srcset="${IMG(base, f + "-sm.webp")} 640w, ${IMG(base, f + ".webp")} 1024w" sizes="(max-width:640px) 45vw, 300px"`, 640, 800, altTh, altEn, capTh, capEn));
+  }
+  return `    <div class="pinfigs">\n${out.join("\n")}\n    </div>`;
+}
+
+/* ---------- บล็อก "อ่านต่อ" (<!--pins:related--> และหน้ารายเบอร์) ----------
+   ลิงก์ภายในของกลุ่มเข็มกลัด: หน้าตามการใช้งานลิงก์หากัน และทุกหน้าลิงก์ไปคู่มือที่เกี่ยว
+   เดิมหน้าตามการใช้งานไม่ลิงก์หากันเลย และบทความ 4 ใน 5 ชิ้นมีลิงก์เข้าแค่ 2–4 หน้า */
+const ARTS = Object.fromEntries(JSON.parse(readFileSync(new URL("./data/articles.json", import.meta.url), "utf8")).articles.map((a) => [a.slug, a]));
+const USE_PAGES = {
+  "safety-pins-running.html": ["เข็มกลัดงานวิ่ง", "Race-bib pins", "เบอร์ 0 และเบอร์ 2 พร้อมเครื่องคำนวณจำนวนกล่อง", "Sizes 0 and 2, with a box calculator"],
+  "safety-pins-tags.html": ["เข็มกลัดติดป้ายราคา", "Tag pins", "เบอร์ 000 และ 00 สำหรับแท็กสินค้าและป้ายเสื้อผ้า", "Sizes 000 and 00 for product and garment tags"],
+  "safety-pins-diaper.html": ["เข็มกลัดผ้าอ้อม", "Diaper pins", "เบอร์ 4 สำหรับผ้าอ้อม ผ้าห่ม และผ้าขนหนู", "Size 4 for diapers, blankets and towels"],
+  "safety-pins-canvas.html": ["เข็มกลัดผ้าใบ เต็นท์", "Canvas & tent pins", "เบอร์ใหญ่ 5–7 สำหรับผ้าใบ ผ้าเวที และงานหนัก", "Large sizes 5–7 for canvas, stage fabric and heavy work"],
+  "safety-pins-wholesale.html": ["เข็มกลัดขายส่งยกกล่อง", "Wholesale by the box", "จำนวนต่อกล่องของทุกเบอร์ และวิธีสั่ง", "Per-box counts for every size, and how to order"],
+};
+const A_SIZE = "which-safety-pin-size", A_BOX = "safety-pins-how-many-boxes", A_BIB = "how-to-pin-race-bib", A_KIT = "race-kit-bib-pickup-checklist", A_SRC = "lion-pins-direct-or-reseller";
+const RELATED = {
+  "safety-pins.html": { cards: [A_BOX, A_BIB, A_KIT, A_SRC] },
+  "safety-pins-running.html": { cards: [A_SIZE, A_BOX], uses: true },
+  "safety-pins-tags.html": { cards: [A_SIZE, A_BOX], uses: true },
+  "safety-pins-diaper.html": { cards: [A_SIZE, A_BOX], uses: true },
+  "safety-pins-canvas.html": { cards: [A_SIZE, A_BOX], uses: true },
+  "safety-pins-wholesale.html": { cards: [A_SIZE, A_SRC], uses: true },
+  "safety-pins-lion-brand.html": { cards: [A_BOX, A_SIZE], uses: true },
+};
+const SIZE_USE = { "000": "safety-pins-tags.html", "00": "safety-pins-tags.html", "0": "safety-pins-running.html", "2": "safety-pins-running.html", "4": "safety-pins-diaper.html", "5": "safety-pins-canvas.html", "6": "safety-pins-canvas.html", "7": "safety-pins-canvas.html" };
+const gcard = (href, tagTh, tagEn, th, en, subTh, subEn) => `      <a class="gcard" href="${href}">
+        <span class="tag" ${bi(tagTh, tagEn)}</span>
+        <h3 ${bi(th, en)}</h3>
+        <p ${bi(subTh, subEn)}</p>
+      </a>`;
+const artCard = (slug, base) => { const a = ARTS[slug]; if (!a) throw new Error(`pins:related — ไม่มีบทความ ${slug}`); return gcard(`${base}articles/${slug}.html`, "คู่มือ", "Guide", a.short_th, a.short_en, a.card_th, a.card_en); };
+const useCard = (f) => { const u = USE_PAGES[f]; return gcard(f, "ตามการใช้งาน", "By use", u[0], u[1], u[2], u[3]); };
+function relatedWrap(cards, page) {
+  const others = Object.keys(USE_PAGES).filter((f) => f !== page && f !== "safety-pins-wholesale.html");
+  const more = `    <p class="pinrel"><span ${bi("เข็มกลัดสำหรับงานอื่น:", "Pins for other jobs:")}</span> ` + others.map((f) => `<a href="${f}" ${bi(USE_PAGES[f][0], USE_PAGES[f][1])}</a>`).join(" · ") + `</p>`;
+  return { more, html: `    <h2 class="sec-h" id="read-next" ${bi("อ่านต่อ", "Read next")}</h2>\n    <div class="guide-grid">\n${cards.join("\n")}\n    </div>` };
+}
+export function relatedHTML(page, base = "../") {
+  const c = RELATED[page];
+  if (!c) throw new Error(`pins:related — ไม่มีรายการลิงก์ของ ${page}`);
+  const r = relatedWrap(c.cards.map((s) => artCard(s, base)), page);
+  return r.html + (c.uses ? "\n" + r.more : "");
+}
+/* หน้ารายเบอร์: หน้าการใช้งานของเบอร์นั้น (ถ้ามี) + คู่มือเลือกเบอร์ + คู่มือคิดจำนวนกล่อง (+ วิธีติดเบอร์วิ่งสำหรับเบอร์ 0 และ 2) */
+export function relatedForSize(no, base = "../") {
+  const cards = [];
+  if (SIZE_USE[no]) cards.push(useCard(SIZE_USE[no]));
+  cards.push(artCard(A_SIZE, base), artCard(A_BOX, base));
+  if (no === "0" || no === "2") cards.push(artCard(A_BIB, base));
+  return relatedWrap(cards, "").html;
+}
+
 /* ---------- เติม marker ในหน้าที่เขียนมือ ---------- */
-export function fillPinMarkers(html, { base = "../", size = null, from = "" } = {}) {
+export function fillPinMarkers(html, { base = "../", size = null, from = "", page = "" } = {}) {
   const parts = {
+    figs: () => figsHTML(page, base),
+    related: () => relatedHTML(page, base),
     origin: () => originStrip(base),
     prices: () => size ? priceTableOne(bySize(size), from) : priceTableAll(from),
     shipping: () => shippingHTML(),

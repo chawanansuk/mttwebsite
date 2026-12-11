@@ -19,7 +19,7 @@ const check = process.argv.includes("--check");
 const stale = [];
 for (const [file, opt] of Object.entries(PAGES)) {
   const src = readFileSync(file, "utf8");
-  const out = fillPinMarkers(src, { base: "../", from: opt.from });
+  const out = fillPinMarkers(src, { base: "../", from: opt.from, page: file.split("/").pop() });
   if (!/<!--pins:/.test(src)) throw new Error(`${file}: ไม่มี marker pins:`);
   if (out === src) continue;
   if (check) stale.push(file); else { writeFileSync(file, out); console.log("เติมข้อมูลเข็มกลัด", file); }

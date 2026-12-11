@@ -79,7 +79,16 @@
    "packing_th": "ซอง",
    "packing_en": "Sachet",
    "typical_th": "ป้ายราคา แท็กเครื่องประดับ",
-   "typical_en": "Price tags, jewellery tags"
+   "typical_en": "Price tags, jewellery tags",
+   "ref_mm": 20,
+   "ref_th": "เหรียญ 1 บาท",
+   "ref_en": "a 1-baht coin",
+   "ref_note_th": "เส้นผ่านศูนย์กลาง 20 มม.",
+   "ref_note_en": "20 mm across",
+   "fit_th": "ลวด 0.65 มม. บางที่สุดของตราสิงโต รูที่เหลือบนแท็กหรือบนผ้าจึงเล็ก เหมาะกับแท็กกระดาษ ริบบิ้น และผ้าเนื้อบาง ช่วงกลัดสั้นเพราะตัวเข็มยาวแค่ 19 มม. จึงไม่เหมาะกับผ้าหนาหรือการกลัดซ้อนหลายชั้น",
+   "fit_en": "At 0.65 mm this is the thinnest Lion-brand wire, so it leaves a small hole in a tag or in fabric. It suits paper tags, ribbon and light fabric. The pin is only 19 mm long, so it is not for thick fabric or several layers.",
+   "swap_th": "ถ้าแท็กใหญ่ขึ้นหรือต้องกลัดจำนวนมากต่อวัน เบอร์ 00 (23 มม.) จับถนัดมือกว่า และลวดหนาเท่ากันจึงไม่ทำให้รูใหญ่ขึ้น เบอร์ 000 เป็นเบอร์เล็กสุดแล้ว ไม่มีเบอร์ที่เล็กกว่านี้",
+   "swap_en": "For larger tags or high daily volumes, size 00 (23 mm) is easier to handle, and the wire is the same so the hole is no bigger. 000 is the smallest size; there is nothing below it."
   },
   {
    "no": "00",
@@ -142,7 +151,16 @@
    "packing_th": "ซอง",
    "packing_en": "Sachet",
    "typical_th": "แท็กเสื้อผ้า งาน OEM",
-   "typical_en": "Garment tags, OEM"
+   "typical_en": "Garment tags, OEM",
+   "ref_mm": 24,
+   "ref_th": "เหรียญ 5 บาท",
+   "ref_en": "a 5-baht coin",
+   "ref_note_th": "เส้นผ่านศูนย์กลาง 24 มม.",
+   "ref_note_en": "24 mm across",
+   "fit_th": "ลวด 0.65 มม. เท่าเบอร์ 000 แต่ตัวเข็มยาวกว่า 4 มม. จึงกลัดผ่านแท็กกระดาษแข็งกับเนื้อผ้าเสื้อได้พร้อมกัน รูบนผ้าเล็ก เหมาะกับเสื้อผ้าใหม่ที่รอขาย และใช้กลัดปากถุงพลาสติกหรือซองเอกสารได้",
+   "fit_en": "The same 0.65 mm wire as size 000 but 4 mm longer, so it goes through a card tag and the garment together. The hole stays small, which suits new clothing on sale, and it also closes plastic bags and document pouches.",
+   "swap_th": "งานแท็กชิ้นเล็กมากอย่างเครื่องประดับ ลดเป็นเบอร์ 000 (19 มม.) จะเนียนไปกับสินค้ากว่า ถ้าต้องกลัดผ้าสองชิ้นเข้าด้วยกัน เพิ่มเป็นเบอร์ 0 (28 มม.) ที่ลวดหนา 0.70 มม.",
+   "swap_en": "For very small tags such as jewellery, drop to size 000 (19 mm), which is less visible on the product. To pin two pieces of fabric together, go up to size 0 (28 mm) on 0.70 mm wire."
   },
   {
    "no": "0",
@@ -207,7 +225,16 @@
    "packing_th": "ซอง",
    "packing_en": "Sachet",
    "typical_th": "ใช้ทั่วไป ซักรีด โรงแรม",
-   "typical_en": "General, laundry, hotels"
+   "typical_en": "General, laundry, hotels",
+   "ref_mm": 26,
+   "ref_th": "เหรียญ 10 บาท",
+   "ref_en": "a 10-baht coin",
+   "ref_note_th": "เส้นผ่านศูนย์กลาง 26 มม.",
+   "ref_note_en": "26 mm across",
+   "fit_th": "ลวด 0.70 มม. ยังบางพอสำหรับเสื้อยืดและเสื้อกีฬาเนื้อบาง รูเล็กและตัวเข็มเบา จึงมีผู้จัดงานวิ่งเลือกใช้ติดเบอร์วิ่ง และร้านซักรีดใช้ติดหมายเลขผ้า",
+   "fit_en": "The 0.70 mm wire is still fine enough for T-shirts and light sports jerseys. It leaves a small hole and weighs little, which is why some race organizers use it for bibs and laundries use it for numbering.",
+   "swap_th": "ถ้าต้องการเข็มที่ยาวและลวดหนากว่าสำหรับเบอร์วิ่ง ใช้เบอร์ 2 (38 มม. ลวด 0.90 มม.) ซึ่งบรรจุกล่องละ 864 ตัวเท่ากัน ถ้าใช้ติดแท็กสินค้า เบอร์ 00 (23 มม.) เล็กกว่าและเนียนกว่า",
+   "swap_en": "If you want a longer pin on heavier wire for race bibs, use size 2 (38 mm, 0.90 mm wire), which also comes 864 to a box. For product tags, size 00 (23 mm) is smaller and less visible."
   },
   {
    "no": "1",
@@ -270,7 +297,16 @@
    "packing_th": "ซอง",
    "packing_en": "Sachet",
    "typical_th": "ร้อยยางยืด งานตัดเย็บ",
-   "typical_en": "Elastic threading, sewing"
+   "typical_en": "Elastic threading, sewing",
+   "ref_mm": 32,
+   "ref_th": "การ์ด SD ด้านยาว",
+   "ref_en": "the long side of an SD card",
+   "ref_note_th": "ยาว 32 มม.",
+   "ref_note_en": "32 mm long",
+   "fit_th": "ลวด 0.80 มม. แข็งกว่าเบอร์ 0 และยาว 32 มม. จึงจับถนัดตอนใช้ร้อยยางยืดไปตามขอบกางเกงหรือกระโปรง ใช้กับผ้าฝ้ายและผ้าตัดเสื้อทั่วไปได้ รวมถึงกลัดผ้าคลุมไหล่",
+   "fit_en": "The 0.80 mm wire is stiffer than size 0, and at 32 mm it is easy to grip when threading elastic through a waistband. It works on cotton and ordinary dress fabric, and for pinning shawls.",
+   "swap_th": "ยางยืดหน้ากว้างหรือผ้าหนา เพิ่มเป็นเบอร์ 3 (46 มม. ลวด 1.00 มม.) ถ้าแค่กลัดเสื้อผ้าบางชั่วคราวหรือร้อยยางยืดเส้นเล็ก เบอร์ 0 (28 มม.) เล็กกว่าและรูเล็กกว่า",
+   "swap_en": "For wide elastic or thick fabric, go up to size 3 (46 mm, 1.00 mm wire). For a temporary fix on light clothing or thin elastic, size 0 (28 mm) is smaller and leaves a smaller hole."
   },
   {
    "no": "2",
@@ -332,7 +368,16 @@
    "packing_th": "พวง",
    "packing_en": "Bunch",
    "typical_th": "เบอร์วิ่ง ชุดนักเรียน",
-   "typical_en": "Race bibs, uniforms"
+   "typical_en": "Race bibs, uniforms",
+   "ref_mm": 40,
+   "ref_th": "ลูกปิงปอง",
+   "ref_en": "a table-tennis ball",
+   "ref_note_th": "เส้นผ่านศูนย์กลาง 40 มม.",
+   "ref_note_en": "40 mm across",
+   "fit_th": "ลวด 0.90 มม. ยาว 38 มม. กลัดผ่านเบอร์วิ่งกับเสื้อได้พร้อมกัน เป็นขนาดกลางที่ใช้ได้ทั้งเสื้อยืด ชุดนักเรียน และป้ายชื่อ จึงเป็นเบอร์ที่นิยมใช้กับงานวิ่งและงานอีเวนต์",
+   "fit_en": "On 0.90 mm wire and 38 mm long, it goes through a race bib and the shirt together. It is the middle size that works on T-shirts, school uniforms and name tags, which makes it the usual choice for races and events.",
+   "swap_th": "เสื้อบางมากหรือเสื้อเด็ก ลดเป็นเบอร์ 0 (28 มม. ลวด 0.70 มม.) รูจะเล็กกว่า ผ้าหนาอย่างยีนส์หรือกลัดซ้อนหลายชั้น เพิ่มเป็นเบอร์ 3 (46 มม.) แต่เบอร์ 3 บรรจุกล่องละ 432 ตัว",
+   "swap_en": "For very light or children's shirts, drop to size 0 (28 mm, 0.70 mm wire) for a smaller hole. For thick fabric such as denim, or several layers, go up to size 3 (46 mm), which comes 432 to a box."
   },
   {
    "no": "3",
@@ -394,7 +439,16 @@
    "packing_th": "พวง",
    "packing_en": "Bunch",
    "typical_th": "ควิลท์ ผ้านวม ผ้าหนา",
-   "typical_en": "Quilting, thick fabric"
+   "typical_en": "Quilting, thick fabric",
+   "ref_mm": 44.5,
+   "ref_th": "ถ่าน AAA",
+   "ref_en": "an AAA battery",
+   "ref_note_th": "ยาว 44.5 มม.",
+   "ref_note_en": "44.5 mm long",
+   "fit_th": "ลวด 1.00 มม. ยาว 46 มม. ใช้กับผ้าหนาอย่างยีนส์ และงานผ้าหลายชั้นอย่างควิลท์หรือผ้านวม ช่วงกลัดยาวพอให้ผ้าที่ซ้อนกันอยู่ในเข็มได้ทั้งหมด และใช้ร้อยยางยืดหน้ากว้างได้",
+   "fit_en": "On 1.00 mm wire and 46 mm long, it handles thick fabric such as denim and layered work such as quilts and duvets. The pin is long enough to hold the stacked layers, and it threads wide elastic.",
+   "swap_th": "ผ้าตัดเสื้อทั่วไปไม่ต้องใหญ่ขนาดนี้ เบอร์ 2 (38 มม.) พอ และได้กล่องละ 864 ตัว ถ้าเป็นผ้าห่ม ผ้าขนหนู หรือผ้าอ้อม ใช้เบอร์ 4 (56 มม. ลวด 1.10 มม.)",
+   "swap_en": "Ordinary dress fabric does not need this much pin; size 2 (38 mm) is enough and comes 864 to a box. For blankets, towels or diapers, use size 4 (56 mm, 1.10 mm wire)."
   },
   {
    "no": "4",
@@ -456,7 +510,16 @@
    "packing_th": "พวง",
    "packing_en": "Bunch",
    "typical_th": "ผ้าอ้อม ผ้าห่ม",
-   "typical_en": "Diapers, blankets"
+   "typical_en": "Diapers, blankets",
+   "ref_mm": 54,
+   "ref_th": "บัตร ATM ด้านสั้น",
+   "ref_en": "the short side of a bank card",
+   "ref_note_th": "กว้าง 54 มม.",
+   "ref_note_en": "54 mm wide",
+   "fit_th": "ลวด 1.10 มม. ยาว 56 มม. ใช้กับผ้าหนานุ่มที่พับซ้อนกัน อย่างผ้าอ้อมผ้า ผ้าห่ม และผ้าขนหนู ปลายเข็มเก็บอยู่ในฝาครอบ ไม่โผล่ออกมานอกตัวเข็ม",
+   "fit_en": "On 1.10 mm wire and 56 mm long, it is for soft, thick fabric folded over itself, such as cloth diapers, blankets and towels. The point sits inside the cap and does not stick out.",
+   "swap_th": "งานควิลท์หรือผ้ายีนส์ที่ไม่ได้ซ้อนหนาขนาดนั้น ใช้เบอร์ 3 (46 มม.) ผ้าม่านหรือผ้าเวทีที่ต้องจับจีบกว้าง ใช้เบอร์ 5 (65 มม.) ซึ่งลวดหนาเท่ากัน ต่างกันที่ความยาว",
+   "swap_en": "For quilting or denim that is not stacked that thick, use size 3 (46 mm). For curtains or stage drapes that need wide pleats, use size 5 (65 mm): the same wire, only longer."
   },
   {
    "no": "5",
@@ -518,7 +581,17 @@
    "packing_th": "พวง",
    "packing_en": "Bunch",
    "typical_th": "งานเวที ผ้าม่าน",
-   "typical_en": "Stage, drapes"
+   "typical_en": "Stage, drapes",
+   "ref_mm": 67,
+   "ref_th": "ลูกเทนนิส",
+   "ref_en": "a tennis ball",
+   "ref_note_th": "เส้นผ่านศูนย์กลางราว 65–69 มม.",
+   "ref_note_en": "about 65–69 mm across",
+   "fit_th": "ลวด 1.10 มม. เท่าเบอร์ 4 แต่ยาว 65 มม. ช่วงกลัดจึงกว้างขึ้น เหมาะกับการจับจีบผ้าม่าน ผ้าเวที และผ้าประดับงาน ที่ต้องรวบผ้าหลายทบไว้ในเข็มเดียว รวมถึงชุดการแสดง",
+   "fit_en": "The same 1.10 mm wire as size 4 but 65 mm long, so it spans more fabric. It suits pleating curtains, stage drapes and event fabric, where several folds go on one pin, and stage costumes.",
+   "swap_th": "ผ้าใบกันแดด ตาข่าย หรืองานกลางแจ้ง ใช้เบอร์ 6 (75 มม. ลวด 1.25 มม.) ที่ลวดหนากว่า ถ้าผ้าไม่หนาและไม่ต้องจับจีบ เบอร์ 4 (56 มม.) พอ และได้กล่องละ 432 ตัว",
+   "swap_en": "For sunshade canvas, netting or outdoor work, use size 6 (75 mm, 1.25 mm wire), which has heavier wire. If the fabric is not thick and needs no pleating, size 4 (56 mm) is enough and comes 432 to a box.",
+   "ref_approx": true
   },
   {
    "no": "6",
@@ -580,7 +653,16 @@
    "packing_th": "พวง",
    "packing_en": "Bunch",
    "typical_th": "ผ้าใบ ตาข่าย",
-   "typical_en": "Tarps, netting"
+   "typical_en": "Tarps, netting",
+   "ref_mm": 72,
+   "ref_th": "ธนบัตรไทย ด้านสั้น",
+   "ref_en": "the short side of a Thai banknote",
+   "ref_note_th": "กว้าง 72 มม.",
+   "ref_note_en": "72 mm wide",
+   "fit_th": "ลวด 1.25 มม. ยาว 75 มม. ใช้กับวัสดุหนาและหยาบที่ต้องการลวดแข็งและช่วงกลัดยาว อย่างผ้าใบกันแดด ตาข่ายเกษตร และถุงกระสอบ เป็นเบอร์ที่ใช้กับงานกลางแจ้ง",
+   "fit_en": "On 1.25 mm wire and 75 mm long, it is for thick, coarse material that needs stiff wire and a long span, such as sunshade canvas, farm netting and sacks. This is the outdoor-work size.",
+   "swap_th": "งานในร่มอย่างผ้าม่านหรือผ้าเวที เบอร์ 5 (65 มม. ลวด 1.10 มม.) เบากว่า และได้กล่องละ 216 ตัว ถ้าต้องการเข็มใหญ่สุดสำหรับแบนเนอร์หรืองานโชว์สินค้า ใช้เบอร์ 7 (85 มม. ลวด 1.35 มม.)",
+   "swap_en": "For indoor work such as curtains or stage drapes, size 5 (65 mm, 1.10 mm wire) is lighter and comes 216 to a box. For the largest pin, for banners or display work, use size 7 (85 mm, 1.35 mm wire)."
   },
   {
    "no": "7",
@@ -642,7 +724,17 @@
    "packing_th": "พวง",
    "packing_en": "Bunch",
    "typical_th": "เข็มกลัดยักษ์ งานตกแต่ง",
-   "typical_en": "Jumbo, décor"
+   "typical_en": "Jumbo, décor",
+   "ref_mm": 85.6,
+   "ref_th": "บัตร ATM ด้านยาว",
+   "ref_en": "the long side of a bank card",
+   "ref_note_th": "ยาว 85.6 มม.",
+   "ref_note_en": "85.6 mm long",
+   "fit_th": "ลวด 1.35 มม. ยาว 85 มม. เป็นเบอร์ใหญ่และลวดหนาที่สุดของตราสิงโต ใช้กลัดป้ายผ้าและแบนเนอร์ผืนใหญ่ หรือใช้เป็นชิ้นงานเอง เช่น พวงกุญแจ และที่แขวนสินค้าในร้านกิ๊ฟต์ช็อป",
+   "fit_en": "On 1.35 mm wire and 85 mm long, this is the largest, heaviest-wire Lion-brand size. It pins large fabric signs and banners, or becomes the product itself, as a keychain or a hanger for gift-shop goods.",
+   "swap_th": "ถ้าใช้กลัดผ้าใบหรือตาข่ายแล้วเบอร์ 7 ใหญ่เกิน เบอร์ 6 (75 มม. ลวด 1.25 มม.) เล็กลงหนึ่งขั้น และบรรจุกล่องละ 144 ตัวเท่ากัน เบอร์ 7 เป็นเบอร์ใหญ่สุดแล้ว ไม่มีเบอร์ที่ใหญ่กว่านี้",
+   "swap_en": "If size 7 is too big for canvas or netting, size 6 (75 mm, 1.25 mm wire) is one step down and also comes 144 to a box. Size 7 is the largest; there is nothing above it."
   }
- ]
+ ],
+ "_ref_doc": "ref_*: ของใกล้ตัวที่ยาวใกล้เคียงเข็มเบอร์นั้น (ขนาดมาตรฐานของวัตถุ ไม่ใช่ข้อมูลร้าน) | fit_*: วัสดุ/ความหนาผ้าที่เหมาะ เขียนจาก uses และ wire ของเบอร์นั้น | swap_*: เมื่อไหร่ควรเปลี่ยนไปเบอร์ข้างเคียง ตัวเลขต้องตรงกับ mm/wire/pack ของเบอร์ที่อ้าง"
 }

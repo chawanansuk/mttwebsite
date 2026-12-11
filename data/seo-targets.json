@@ -1,5 +1,5 @@
 {
-  "_doc": "คำค้นเป้าหมาย 35 คำ ใช้กับ npm run seo (ตรวจหน้าเว็บเรา) และใช้ติดตามตำแหน่งใน Search Console ทุกสัปดาห์ ดู docs/seo-baseline.md — url คือหน้าของเราที่ควรติดคำนั้น, schema คือชนิด JSON-LD ที่หน้านั้นต้องมี, also คือคำสะกดอื่นที่นับว่าตรง (เช่น ไฟแช็ก/ไฟแช็ค), started คือวันที่เริ่มติดตาม ห้ามใส่ตัวเลขตำแหน่งหรือยอดดูที่ไม่ได้มาจาก Search Console",
+  "_doc": "คำค้นเป้าหมาย 44 คำ ใช้กับ npm run seo (ตรวจหน้าเว็บเรา) และใช้ติดตามตำแหน่งใน Search Console ทุกสัปดาห์ ดู docs/seo-baseline.md — url คือหน้าของเราที่ควรติดคำนั้น, schema คือชนิด JSON-LD ที่หน้านั้นต้องมี, also คือคำสะกดอื่นที่นับว่าตรง (เช่น ไฟแช็ก/ไฟแช็ค), started คือวันที่เริ่มติดตาม ห้ามใส่ตัวเลขตำแหน่งหรือยอดดูที่ไม่ได้มาจาก Search Console",
   "started": "2026-10-09",
   "groups": {
     "brand": "แบรนด์และชื่อร้าน",
@@ -136,6 +136,113 @@
       ],
       "also": [
         "เข็มกลัด เบอร์2"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ 00",
+      "group": "pins",
+      "url": "/products/safety-pins-00.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์00"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ 1",
+      "group": "pins",
+      "url": "/products/safety-pins-1.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์1"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ 3",
+      "group": "pins",
+      "url": "/products/safety-pins-3.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์3"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ 4",
+      "group": "pins",
+      "url": "/products/safety-pins-4.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์4"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ 5",
+      "group": "pins",
+      "url": "/products/safety-pins-5.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์5"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ 6",
+      "group": "pins",
+      "url": "/products/safety-pins-6.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์6"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ 7",
+      "group": "pins",
+      "url": "/products/safety-pins-7.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์7"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดยักษ์",
+      "group": "pins",
+      "url": "/products/safety-pins-7.html",
+      "schema": [
+        "Product",
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด ยักษ์"
+      ]
+    },
+    {
+      "kw": "เข็มกลัดเบอร์ใหญ่",
+      "group": "pins",
+      "url": "/products/safety-pins-canvas.html",
+      "schema": [
+        "FAQPage"
+      ],
+      "also": [
+        "เข็มกลัด เบอร์ใหญ่"
       ]
     },
     {

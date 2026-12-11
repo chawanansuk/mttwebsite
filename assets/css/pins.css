@@ -47,3 +47,24 @@ table.price tr.tier td{background:#e9f8f0}
 .review{margin:0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .review p{margin:0 0 8px;font-size:.95rem}
 .review footer{font-size:.8rem;color:var(--ink-mute)}
+
+/* ---- เนื้อหาเฉพาะเบอร์: ความยาวเทียบของใกล้ตัว / ผ้าที่เหมาะ / เลือกเบอร์ข้างเคียง ---- */
+.pin-prose{max-width:760px;color:var(--ink-2);font-size:.95rem;margin:0 0 10px}
+.reflen{max-width:560px;display:grid;gap:10px;margin:12px 0 6px}
+.reflen-row .lb{display:block;font-size:.8rem;color:var(--ink-mute);margin-bottom:3px}
+.reflen-row .bar{display:block;height:12px;border-radius:var(--radius-full);background:var(--line-strong)}
+.reflen-row.me .bar{background:var(--amber)}
+.reflen-row.me .lb{color:var(--ink);font-weight:600}
+.reflen-note{font-size:.78rem;color:var(--ink-mute);margin:0 0 4px}
+
+/* ---- รูปประกอบหน้าตามการใช้งาน + ลิงก์ไปหน้าอื่นของกลุ่มเข็มกลัด ---- */
+.pinfigs{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 4px;align-items:flex-start}
+.pinfig{margin:0;width:150px;text-align:center}
+.pinfig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff}
+.pinfig a:hover img{border-color:var(--amber)}
+.pinfig figcaption{font-size:.8rem;color:var(--ink-mute);margin-top:6px}
+.pinfig.wide{width:min(100%,720px)}
+.pinfig.poster{width:min(46%,300px)}
+.pinrel{font-size:.9rem;color:var(--ink-2);margin:12px 0 0}
+.pinrel a{color:var(--amber-dark);font-weight:600;display:inline-block;padding:4px 0}
+@media(max-width:640px){.pinfig{width:calc(33.33% - 10px);min-width:96px}.pinfig.wide{width:100%}.pinfig.poster{width:calc(50% - 7px)}}
