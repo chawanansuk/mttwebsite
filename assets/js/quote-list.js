@@ -25,11 +25,11 @@
                                     : t("เพิ่ม " + b.dataset.code + " ในรายการขอราคา", "Add " + b.dataset.code + " to quote list"));
   }
   var btns = links.map(function (a) {
-    var b = el("button", "qadd"); b.type = "button"; b.dataset.code = a.textContent.trim();
+    var b = el("button", "ql-add"); b.type = "button"; b.dataset.code = a.textContent.trim();
     a.parentNode.appendChild(b); paintBtn(b); return b;
   });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".qadd"); if (!b) return;
+    var b = e.target.closest && e.target.closest(".ql-add"); if (!b) return;
     var i = find(b.dataset.code);
     if (i >= 0) list.splice(i, 1);
     else {

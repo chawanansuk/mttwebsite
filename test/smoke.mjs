@@ -298,6 +298,9 @@ console.log("\n[ products/jet-lighter.html ]");
     assert(/BreadcrumbList/.test(r.types) && /FAQPage/.test(r.types), "มี FAQPage และ BreadcrumbList ใน HTML");
   }
   assert(!!(await page.$('#heroVideo source[src$=".mp4"]')) && !!(await page.$('#heroVideo[poster]')), "คลิป hero มี source mp4 + poster");
+  /* ปุ่มหยิบด่วนในตะกร้าว่าง ใช้คลาส .qadd ของหน้านี้เอง — เคยโดน CSS ปุ่ม + ของรายการขอราคา (ชื่อคลาสชนกัน) บีบเหลือวงกลม 32px */
+  const quick = await page.$$eval(".qadds .qadd", (e) => e.map((x) => x.getBoundingClientRect().width));
+  assert(quick.length >= 2 && quick.every((w) => w > 110), `ปุ่มหยิบด่วนในตะกร้าว่างกว้างพอแสดงข้อความ (${quick.map((w) => Math.round(w)).join(", ")}px)`);
   assert((await page.$$eval("video", (v) => v.every((x) => x.getAttribute("preload") === "none" && !x.hasAttribute("autoplay")))), "คลิปไม่ถูกดึงตอนเปิดหน้า (preload=none ไม่มี autoplay ใน HTML)");
   assert((await page.$$eval(".pcard .save", (e) => e.length)) >= 2, "มี badge ประหยัด % อย่างน้อย 2");
   await page.click(".add");
@@ -490,7 +493,7 @@ console.log("\n[ หน้าตระกูลเครื่องมือ ]"
   const page = await newPage({ width: 390, height: 844 });
   await page.goto(base + "/products/tool-adjustable-wrenches.html", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(300);
-  await page.locator(".qadd").first().click();
+  await page.locator(".ql-add").first().click();
   assert(!(await page.locator(".qbar").isHidden()) && (await page.getAttribute("table.tools td.code a", "href")).startsWith("https://line.me/R/oaMessage/"), "หน้าตระกูล: กดรหัสถามราคาทาง LINE ได้ และเพิ่มเข้ารายการขอราคาได้");
   await page.click(".qtoggle"); await page.click(".qclear");
   assert((await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)), "หน้าตระกูลบนมือถือไม่ล้นจอแนวนอน");
@@ -523,16 +526,16 @@ console.log("\n[ ค้นหาข้ามหมวด + รายการข
   await page.fill("#findInput", "");
   await page.waitForTimeout(300);
   assert(await page.locator(".qbar").isHidden(), "ยังไม่เลือกสินค้า แถบรายการขอราคาไม่ขึ้น");
-  await page.locator(".qadd").nth(0).click();
-  await page.locator(".qadd").nth(2).click();
-  const codes = await page.$$eval(".qadd", (b) => [b[0].dataset.code, b[2].dataset.code]);
+  await page.locator(".ql-add").nth(0).click();
+  await page.locator(".ql-add").nth(2).click();
+  const codes = await page.$$eval(".ql-add", (b) => [b[0].dataset.code, b[2].dataset.code]);
   await page.click(".qtoggle");
   await page.locator(".qpanel input").first().fill("24");
   await page.locator(".qpanel input").first().dispatchEvent("change");
   const msg = decodeURIComponent(await page.getAttribute(".qsend", "href"));
   assert(msg.startsWith("https://line.me/R/oaMessage/") && msg.includes("ขอราคาสินค้า 2 รายการ") && msg.includes("1. " + codes[0]) && msg.includes(" x 24") && msg.includes("2. " + codes[1]),
     "เลือก 2 รหัส ใส่จำนวน แล้วลิงก์ LINE มีครบทั้งสองรหัสและจำนวน");
-  assert((await page.getAttribute(".qadd >> nth=0", "aria-pressed")) === "true", "ปุ่ม + ของรหัสที่เลือกแสดงสถานะเลือกแล้ว");
+  assert((await page.getAttribute(".ql-add >> nth=0", "aria-pressed")) === "true", "ปุ่ม + ของรหัสที่เลือกแสดงสถานะเลือกแล้ว");
   await page.goto(base + "/products/tools-padlock.html", { waitUntil: "domcontentloaded" });
   assert(/2/.test(await page.textContent(".qtoggle")), "รายการขอราคาตามไปหน้าหมวดอื่น");
   await page.click(".qtoggle");
