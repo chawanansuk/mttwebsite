@@ -14,7 +14,9 @@ import { SITE, DATA, ARTICLE_DATA, FAMILIES, esc, bi, tr, assertTranslated, merg
 const CATS = Object.fromEntries(JSON.parse(readFileSync("assets/search/tools-index.json", "utf8")).cats.map(([file, th, en]) => [file, { th, en }]));
 const GUIDES = {
   wrenches: ["which-wrench-for-which-job", "adjustable-wrench-sizes", "tool-rust-care"],
-  holding: ["which-pliers-for-which-job", "tool-rust-care"],
+  holding: ["which-pliers-for-which-job", "circlip-pliers-internal-external", "tool-rust-care"],
+  cutting: ["bolt-cutter-sizes", "tool-rust-care"],
+  cutter: ["hss-drill-bit-guide", "tool-rust-care"],
   screwdrivers: ["screwdriver-tip-types", "tool-rust-care"],
   padlock: ["how-to-choose-padlock", "brass-padlock"],
 };

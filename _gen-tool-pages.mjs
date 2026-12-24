@@ -3,14 +3,16 @@
    รันด้วย: node _gen-tool-pages.mjs   (หรือ npm run gen)
    โค้ดตาราง/หัว/สคริปต์ที่ใช้ร่วมกับ mtt-brand.html อยู่ใน _gen-lib.mjs
    ============================================================ */
-import { writeFileSync } from "fs";
+import { writeFileSync, readFileSync, existsSync } from "fs";
 import { bakeChrome } from "./_chrome.mjs";
 import { SITE, DATA, ARTICLE_DATA, familyOf, esc, bi, tr, assertTranslated, mergeGroups, groupHTML, grpNavHTML, headHTML, scriptsHTML, crumbsHTML, ctaBandHTML, guideCardsHTML } from "./_gen-lib.mjs";
 
 /* คู่มือที่เกี่ยวข้องท้ายหน้าหมวด (ลิงก์ในเนื้อหาจากหน้าสินค้าไปบทความ) — slug ต้องมีใน data/articles.json */
 const GUIDES = {
   wrenches: ["adjustable-wrench-sizes", "which-wrench-for-which-job", "tool-rust-care"],
-  holding: ["which-pliers-for-which-job", "tool-rust-care"],
+  holding: ["which-pliers-for-which-job", "circlip-pliers-internal-external", "tool-rust-care"],
+  cutting: ["bolt-cutter-sizes"],
+  cutter: ["hss-drill-bit-guide"],
   screwdrivers: ["screwdriver-tip-types"],
   measuring: ["spirit-level-plumb-bob"],
   padlock: ["how-to-choose-padlock", "brass-padlock"],
@@ -188,6 +190,15 @@ const brandOf = (id) => BRAND[id] || { th: "WYNNTOOLS", en: "WYNNTOOLS", eyebrow
 
 const NAV = Object.entries(META).map(([id, m]) => { const c = DATA.categories.find((c) => c.id === id); return { id, file: m.file, th: c?.th || id, en: m.name_en }; });
 
+/* แคตตาล็อก PDF รายหมวด (สร้างด้วย npm run catalog) — ลิงก์ดาวน์โหลดขึ้นเฉพาะหมวดที่มีไฟล์จริง */
+const PDFS = existsSync("assets/catalog/manifest.json") ? JSON.parse(readFileSync("assets/catalog/manifest.json", "utf8")) : {};
+const pdfSize = (m) => m.kb >= 1000 ? (m.kb / 1024).toFixed(1) + " MB" : m.kb + " KB";
+function pdfLink(catId, base = "../") {
+  const m = PDFS[catId];
+  if (!m || !existsSync("assets/catalog/" + m.file)) return "";
+  return `    <p class="brand-link"><a href="${base}assets/catalog/${m.file}" download data-th="ดาวน์โหลดแคตตาล็อก PDF หมวดนี้ (${pdfSize(m)})" data-en="Download this category as a PDF catalogue (Thai, ${pdfSize(m)})">ดาวน์โหลดแคตตาล็อก PDF หมวดนี้ (${pdfSize(m)})</a></p>\n`;
+}
+
 /* กลุ่มที่มีหน้าเฉพาะของตัวเอง (data/tool-families.json) ได้ลิงก์ใต้ตาราง */
 function famLink(catId, g) {
   const f = familyOf(catId, g.th);
@@ -250,7 +261,7 @@ ${isMTT
       <span class="badge" data-th="ราคาปลีก-ส่ง" data-en="Retail &amp; wholesale">ราคาปลีก-ส่ง</span>
       <span class="badge" data-th="ส่งทั่วไทย" data-en="Nationwide">ส่งทั่วไทย</span>
     </div>
-${isMTT ? `    <p class="brand-link"><a href="mtt-brand.html" data-th="ดูสินค้าตรา M.T.T. ทั้งหมด →" data-en="All M.T.T. brand products →">ดูสินค้าตรา M.T.T. ทั้งหมด →</a></p>\n` : ""}    <nav class="catnav" aria-label="หมวดเครื่องมือ" data-th-aria-label="หมวดเครื่องมือ" data-en-aria-label="Tool categories">
+${pdfLink(cat.id)}${isMTT ? `    <p class="brand-link"><a href="mtt-brand.html" data-th="ดูสินค้าตรา M.T.T. ทั้งหมด →" data-en="All M.T.T. brand products →">ดูสินค้าตรา M.T.T. ทั้งหมด →</a></p>\n` : ""}    <nav class="catnav" aria-label="หมวดเครื่องมือ" data-th-aria-label="หมวดเครื่องมือ" data-en-aria-label="Tool categories">
       <a href="tools.html" data-th="ทุกหมวด" data-en="All categories">ทุกหมวด</a>
       <a class="on" aria-current="page" href="${m.file}" data-th="${esc(cat.th)}" data-en="${esc(m.name_en)}">${esc(cat.th)}</a>
 ${other.map((n) => `      <a href="${n.file}" data-th="${esc(n.th)}" data-en="${esc(n.en || n.th)}">${esc(n.th)}</a>`).join("\n")}
@@ -297,5 +308,20 @@ for (const cat of DATA.categories) {
   made.push(`  products/${m.file}  ${cat.groups.reduce((n, g) => n + g.items.length, 0)} รายการ  ${cat.groups.length}→${groups.length} กลุ่ม  (title ${m.title.length} · desc ${m.desc.length})`);
 }
 assertTranslated("หน้าหมวดเครื่องมือ");
+
+/* หน้ารวมเครื่องมือ: รายการแคตตาล็อก PDF ทุกหมวด (marker <!--tools:pdfs-->) */
+{
+  const f = "products/tools.html", src = readFileSync(f, "utf8");
+  const re = /<!--tools:pdfs-->[\s\S]*?<!--\/tools:pdfs-->/;
+  if (!re.test(src)) throw new Error(`${f}: ไม่พบ <!--tools:pdfs-->`);
+  const list = NAV.filter((n) => PDFS[n.id] && existsSync("assets/catalog/" + PDFS[n.id].file));
+  const inner = !list.length ? "" : `    <h2 class="sec-h" id="pdf" data-th="ดาวน์โหลดแคตตาล็อก PDF" data-en="Download PDF catalogues">ดาวน์โหลดแคตตาล็อก PDF</h2>
+    <p class="sec-sub" data-th="ไฟล์ละหนึ่งหมวด มีรูป รหัส ขนาด และจำนวนต่อลังครบทุกรายการ เปิดดูในมือถือหรือพิมพ์ได้ ไม่มีราคาในไฟล์ ส่งรหัสมาถามราคาทาง LINE" data-en="One file per category, with photos, item numbers, sizes and carton counts for every item. Open on a phone or print. No prices inside; send item numbers on LINE for a quote. The files are in Thai.">ไฟล์ละหนึ่งหมวด มีรูป รหัส ขนาด และจำนวนต่อลังครบทุกรายการ เปิดดูในมือถือหรือพิมพ์ได้ ไม่มีราคาในไฟล์ ส่งรหัสมาถามราคาทาง LINE</p>
+    <ul class="pdf-list">
+${list.map((n) => `      <li><a href="../assets/catalog/${PDFS[n.id].file}" download><b data-th="${esc(n.th)}" data-en="${esc(n.en)}">${esc(n.th)}</b><small data-th="${PDFS[n.id].items} รายการ · ${pdfSize(PDFS[n.id])}" data-en="${PDFS[n.id].items} items · ${pdfSize(PDFS[n.id])}">${PDFS[n.id].items} รายการ · ${pdfSize(PDFS[n.id])}</small></a></li>`).join("\n")}
+    </ul>`;
+  const out = src.replace(re, () => `<!--tools:pdfs-->\n${inner}\n<!--/tools:pdfs-->`);
+  if (out !== src) writeFileSync(f, out);
+}
 writeFileSync("assets/search/tools-index.json", JSON.stringify(index));
 console.log("สร้างแล้ว " + made.length + " หน้า:\n" + made.join("\n"));

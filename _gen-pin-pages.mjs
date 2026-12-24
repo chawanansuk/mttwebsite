@@ -209,6 +209,7 @@ ${faqSchema}
     </div>
     <div class="cta-row">
       <a class="btn btn-primary" data-line-ask="${esc(lineMsg)}" href="#" target="_blank" rel="noopener" data-th="เช็คราคาเบอร์ ${p.no} ทาง LINE" data-en="Ask price on LINE">เช็คราคาเบอร์ ${p.no} ทาง LINE</a>
+      <button type="button" class="btn btn-ghost" data-quote-add data-code="เข็มกลัดเบอร์ ${p.no}" data-name-th="" data-name-en="Safety pin size ${p.no}" data-size="${p.mm} มม. กล่องละ ${packStr(p)} ตัว" data-unit-th="กล่อง" data-unit-en="boxes" aria-pressed="false" data-th="+ เพิ่มในรายการขอราคา" data-en="+ Add to quote list">+ เพิ่มในรายการขอราคา</button>
       <a class="btn btn-ghost" href="safety-pins.html" data-th="ดูครบทุกเบอร์ 000–7" data-en="See all sizes 000–7">ดูครบทุกเบอร์ 000–7</a>
       <a class="btn btn-ghost" href="safety-pins-wholesale.html" data-th="ราคาส่ง ยกกล่อง" data-en="Wholesale by the box">ราคาส่ง ยกกล่อง</a>
     </div>
@@ -284,6 +285,7 @@ document.querySelectorAll("[data-line-ask]").forEach(function(a){
   a.href = CATALOG.lineAsk(a.getAttribute("data-line-ask"));
 });
 </script>
+<script src="../assets/js/quote-list.js"></script>
 <script src="../assets/js/layout.js?v=6"></script>
 <script src="/_vercel/insights/script.js" defer></script>
 </body>

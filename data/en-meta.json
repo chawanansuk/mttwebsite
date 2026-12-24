@@ -263,6 +263,21 @@
   "h1": "Actual-size safety pin chart: print it and compare, all ten sizes",
   "desc": "A printable actual-size chart of all ten safety pin sizes, 000 to 7 (19–85 mm). Print on A4, lay your pin on it to find the size, with a wire-gauge table."
  },
+ "/articles/bolt-cutter-sizes.html": {
+  "title": "Bolt cutter sizes: what each length cuts | MTT Hardware",
+  "h1": "Bolt cutter sizes: what each length can cut",
+  "desc": "Bolt cutters from 18 to 42 inches: the bar diameter each size cuts in low- and high-carbon steel per the WYNNTOOLS catalogue, how to choose, and warnings."
+ },
+ "/articles/hss-drill-bit-guide.html": {
+  "title": "HSS drill bits: sizes and how to use them | MTT Hardware",
+  "h1": "HSS drill bits: choosing a size and drilling without burning the bit",
+  "desc": "What HSS drill bits cut, sizes from 1.5 to 6.0 mm, which bit to use before tapping M3 to M6 threads, and how to drill metal without burning the bit."
+ },
+ "/articles/circlip-pliers-internal-external.html": {
+  "title": "Internal vs external circlip pliers | MTT Hardware",
+  "h1": "Internal vs external circlip pliers: the difference and which to use",
+  "desc": "Internal circlip pliers fit rings in a bore; external ones fit rings on a shaft. How to tell which you need, straight or bent tips, and the models we stock."
+ },
  "/products/tool-mini-pliers.html": {
   "title": "Mini pliers, 5 inch, WYNNTOOLS | MTT Hardware",
   "desc": "Mini pliers, 5 inch, WYNNTOOLS: 8 items in 8 types. Item numbers, sizes and carton counts for every model. Retail and wholesale. Shipped nationwide."
@@ -378,5 +393,37 @@
  "/products/tool-heng-black-steel-padlocks.html": {
   "title": "Heng black steel spring padlocks | MTT Hardware",
   "desc": "Heng black steel spring padlocks: 8 items, 20mm short shackle to 50mm long shackle. Item numbers, sizes and carton counts for every model. Retail and wholesale."
+ },
+ "/products/tool-wire-rope-cutters.html": {
+  "title": "Wire rope cutters, WYNNTOOLS | MTT Hardware",
+  "desc": "Wire rope cutters, WYNNTOOLS: 4 items in 2 types. Item numbers, sizes and carton counts for every model. Retail and wholesale. Shipped nationwide."
+ },
+ "/products/tool-tin-snips.html": {
+  "title": "Tin snips, WYNNTOOLS | MTT Hardware",
+  "desc": "Tin snips, WYNNTOOLS: 4 items, 8\"/200mm to 14\"/350mm. Item numbers, sizes and carton counts for every model. Retail and wholesale. Shipped nationwide."
+ },
+ "/products/tool-number-punches.html": {
+  "title": "Number punch sets, 0–9, WYNNTOOLS | MTT Hardware",
+  "desc": "Number punch sets, 0–9, WYNNTOOLS: 5 items, 3mm to 8mm. Item numbers, sizes and carton counts for every model. Retail and wholesale. Shipped nationwide."
+ },
+ "/products/tool-letter-punches.html": {
+  "title": "Letter punch sets, A–Z, WYNNTOOLS | MTT Hardware",
+  "desc": "Letter punch sets, A–Z, WYNNTOOLS: 5 items, 3mm to 8mm. Item numbers, sizes and carton counts for every model. Retail and wholesale. Shipped nationwide."
+ },
+ "/products/tool-hammer-drill-chisels.html": {
+  "title": "Hammer drill chisels, WYNNTOOLS | MTT Hardware",
+  "desc": "Hammer drill chisels, WYNNTOOLS: 4 items, 14X250mm to 17X260mm. Item numbers, sizes and carton counts for every model. Retail and wholesale. Shipped nationwide."
+ },
+ "/products/tool-safety-stands.html": {
+  "title": "Axle stands, set of 2, WYNNTOOLS | MTT Hardware",
+  "desc": "Axle stands, set of 2, WYNNTOOLS: 4 items, 2T to 12T. Item numbers, sizes and carton counts for every model. Retail and wholesale. Shipped nationwide."
+ },
+ "/products/tool-keyed-alike-padlocks.html": {
+  "title": "Silver Lion keyed-alike padlock sets | MTT Hardware",
+  "desc": "Silver Lion keyed-alike padlock sets, M.T.T. brand: 4 items, 40mm, 2 short shackle and 1 long shackle to 50mm, 4 short shackle and 1 long shackle."
+ },
+ "/products/tool-soheng-brass-padlocks.html": {
+  "title": "Solid brass double ball-bearing padlocks | MTT Hardware",
+  "desc": "Solid brass double ball-bearing padlocks: 4 items, 40mm short shackle to 50mm long shackle. Item numbers, sizes and carton counts for every model."
  }
 }

@@ -38,7 +38,10 @@ async function run() {
     for (const m of html.matchAll(/\s(?:href|src)="([^"]*assets\/(?:css|js)\/[^"]+)"/g)) assets.add(new URL(m[1], SITE + (u.endsWith("/") ? u : u + (u.includes(".") ? "" : "/"))).pathname + new URL(m[1], SITE + u).search);
   }));
   /* ไฟล์ที่ JS ไป fetch ตอนใช้งาน (เช่น ดัชนีค้นหา) — อ่านจากซอร์สใน repo */
-  for (const f of ["assets/js/tools-search.js"]) for (const m of readFileSync(new URL("./" + f, import.meta.url), "utf8").matchAll(/fetch\("(\/[^"]+)"\)/g)) assets.add(m[1]);
+  for (const f of ["assets/js/tools-search.js", "assets/js/layout.js"]) for (const m of readFileSync(new URL("./" + f, import.meta.url), "utf8").matchAll(/fetch\("(\/[^"]+)"\)/g)) assets.add(m[1]);
+  /* แคตตาล็อก PDF ทุกไฟล์ใน manifest + ใบขอราคา (ไม่อยู่ใน sitemap เพราะ noindex) */
+  try { for (const m of Object.values(JSON.parse(readFileSync(new URL("./assets/catalog/manifest.json", import.meta.url), "utf8")))) assets.add("/assets/catalog/" + m.file); } catch (e) {}
+  assets.add("/quote.html");
   const step = Math.max(1, Math.floor(images.length / 40));
   const sample = images.filter((_, k) => k % step === 0);
   fails.push(...await pool([...assets, ...sample], 8, async (a) => {

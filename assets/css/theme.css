@@ -274,9 +274,11 @@ table.size a,table.art a,table.cmp a,table.job a,table.box a{display:inline-bloc
   height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
   grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border-top:1px solid var(--line);
   box-shadow:0 -4px 18px rgba(16,26,48,.08)}
-.tabbar a{display:grid;place-items:center;align-content:center;gap:3px;min-height:48px;font-size:.75rem;font-weight:600;
+.tabbar a,.tabbar button{display:grid;place-items:center;align-content:center;gap:3px;min-height:48px;font-size:.75rem;font-weight:600;
   color:var(--ink-mute);text-decoration:none;position:relative;-webkit-tap-highlight-color:transparent}
-.tabbar a svg{width:22px;height:22px}
+.tabbar button{border:0;background:transparent;font-family:inherit;cursor:pointer;padding:0}
+.tabbar button[aria-expanded="true"]{color:var(--amber-dark)}
+.tabbar a svg,.tabbar button svg{width:22px;height:22px}
 .tabbar a[aria-current="page"]{color:var(--amber-dark)}
 .tabbar a.tab-line{color:var(--amber-dark)} /* เดิมเขียว LINE บนขาว 2.3:1 อ่านยาก */
 .tabbar .tab-badge{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:var(--radius-full);
@@ -308,6 +310,8 @@ table.size a,table.art a,table.cmp a,table.job a,table.box a{display:inline-bloc
   /* แถบล่างมีปุ่มตะกร้าพร้อมตัวเลขอยู่แล้ว ปุ่มตะกร้าบน header จึงซ้ำกัน
      และทำให้ header ที่จอ 320px ล้นออกไป 34px — ซ่อนแบบเดียวกับปุ่ม LINE */
   .site-header .cart-btn{display:none}
+  /* ปุ่มค้นหาบน header ทำให้แถบบนล้นจอ 390px — บนมือถือย้ายไปเป็นแท็บ "ค้นหา" ในแถบล่างแทน */
+  .site-header .search-btn{display:none}
   body{padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom))}
   .mobile-cta{display:flex;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom))}
   body.mcta-on{padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 66px)}
@@ -363,6 +367,8 @@ html[lang="en"] .gcard .tag{letter-spacing:.08em;text-transform:uppercase}
 .qrm{width:36px;height:36px;border:0;background:transparent;font-size:1.2rem;line-height:1;color:var(--ink-mute);cursor:pointer;border-radius:var(--radius-full)}
 .qrm:hover{background:var(--bg-soft);color:var(--ink)}
 .qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;font-size:.78rem;color:var(--ink-mute)}
+.qsheet{color:var(--amber-dark);font-weight:600;display:inline-block;padding:6px 0}
+.qpanel .qu{font-size:.8rem;color:var(--ink-mute);white-space:nowrap}
 .qclear{border:0;background:transparent;font:inherit;color:var(--ink-2);text-decoration:underline;cursor:pointer;min-height:32px;white-space:nowrap}
 .has-qbar body{padding-bottom:76px}
 .has-qbar .toast{bottom:92px}
@@ -371,3 +377,24 @@ html[lang="en"] .gcard .tag{letter-spacing:.08em;text-transform:uppercase}
   .has-qbar body{padding-bottom:calc(var(--tabbar-h) + 76px)}
   .has-qbar .toast{bottom:calc(var(--tabbar-h) + 84px)}
 }
+
+/* ---------- ค้นหาทั้งเว็บ (ปุ่มแว่นขยายบนแถบบน, assets/js/layout.js) ---------- */
+.search-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;flex:none}
+.search-btn:hover,.search-btn[aria-expanded="true"]{border-color:var(--amber);color:var(--amber-dark)}
+.search-btn svg{width:20px;height:20px}
+.ssearch{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(16,26,48,.16);z-index:130}
+.ssearch[hidden]{display:none}
+.ssearch-in{max-width:760px;margin:0 auto;padding:14px 16px 16px}
+.ssearch-top{display:flex;gap:8px;align-items:center}
+.ssearch-top input{flex:1;min-width:0;padding:12px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;font-size:1rem;background:var(--surface)}
+.ssearch-top input:focus{outline:2px solid var(--amber);border-color:transparent}
+.ssearch-x{width:44px;height:44px;border:0;background:transparent;font-size:1.5rem;line-height:1;color:var(--ink-mute);cursor:pointer;border-radius:var(--radius-full);flex:none}
+.ssearch-x:hover{background:var(--bg-soft);color:var(--ink)}
+.ssearch-hit{font-size:.82rem;color:var(--ink-mute);margin:10px 2px 0}
+.ssearch-out{list-style:none;margin:8px 0 0;padding:0;max-height:min(60vh,520px);overflow:auto}
+.ssearch-out li+li{border-top:1px solid var(--line)}
+.ssearch-out a{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:10px 6px;min-height:44px;color:inherit;text-decoration:none}
+.ssearch-out a:hover,.ssearch-out a:focus-visible{background:var(--amber-soft)}
+.ssearch-out b{font-family:var(--font-head);font-weight:600;overflow-wrap:anywhere}
+.ssearch-out span{grid-column:1;font-size:.85rem;color:var(--ink-2)}
+.ssearch-out small{grid-column:2;grid-row:1;font-size:.72rem;color:var(--amber-dark);background:var(--amber-soft);border-radius:var(--radius-full);padding:2px 10px;white-space:nowrap}

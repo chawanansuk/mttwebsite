@@ -634,6 +634,123 @@
         "which-safety-pin-size",
         "safety-pin-rust-care"
       ]
+    },
+    {
+      "slug": "bolt-cutter-sizes",
+      "cat": "tools",
+      "short_th": "กรรไกรตัดเหล็กเส้น ตัดได้กี่มิล",
+      "short_en": "Bolt cutter sizes",
+      "eyebrow_th": "คู่มือเลือกเครื่องมือช่าง",
+      "eyebrow_en": "Hand tool buying guide",
+      "h1_th": "กรรไกรตัดเหล็กเส้น ขนาดไหนตัดเหล็กได้กี่มิล",
+      "h1_en": "Bolt cutter sizes: what each length can cut",
+      "title_th": "กรรไกรตัดเหล็กเส้น ขนาดไหนตัดได้กี่มิล",
+      "desc_th": "กรรไกรตัดเหล็กเส้น 18 ถึง 42 นิ้ว แต่ละขนาดตัดเหล็กคาร์บอนต่ำและคาร์บอนสูงได้กี่มิลลิเมตร ตามแคตตาล็อก WYNNTOOLS พร้อมวิธีเลือกและข้อควรระวัง",
+      "og_desc_th": "18 ถึง 42 นิ้ว แต่ละขนาดตัดเหล็กได้กี่มิล",
+      "card_th": "ตารางความสามารถตัดของทุกขนาด วิธีเลือก และข้อควรระวัง",
+      "card_en": "Cutting capacity of every size, how to choose, and warnings",
+      "keywords": "กรรไกรตัดเหล็กเส้น, กรรไกรตัดเหล็กเส้น ขนาด, คีมตัดเหล็กเส้น, กรรไกรตัดเหล็ก 24 นิ้ว, bolt cutter, WYNNTOOLS",
+      "image": "assets/img/og-image.png",
+      "image_w": 1200,
+      "image_h": 630,
+      "published": "2026-12-24",
+      "modified": "2026-12-24",
+      "related": [
+        "hss-drill-bit-guide",
+        "tool-rust-care"
+      ],
+      "crumb": {
+        "href": "products/tools-cutting.html",
+        "th": "เครื่องมือตัด WYNNTOOLS",
+        "en": "WYNNTOOLS cutting tools"
+      },
+      "links": [
+        {
+          "href": "products/tool-bolt-cutters.html",
+          "th": "กรรไกรตัดเหล็กเส้น ทุกขนาด",
+          "en": "Bolt cutters, every size",
+          "sub_th": "รหัส ขนาด รูป และจำนวนต่อลัง",
+          "sub_en": "Item numbers, sizes, photos and carton counts"
+        }
+      ]
+    },
+    {
+      "slug": "hss-drill-bit-guide",
+      "cat": "tools",
+      "short_th": "ดอกสว่านเจาะเหล็ก เลือกและใช้ยังไง",
+      "short_en": "HSS drill bit guide",
+      "eyebrow_th": "คู่มือเลือกเครื่องมือช่าง",
+      "eyebrow_en": "Hand tool buying guide",
+      "h1_th": "ดอกสว่านเจาะเหล็ก เลือกขนาดและใช้ยังไงไม่ให้ดอกไหม้",
+      "h1_en": "HSS drill bits: choosing a size and drilling without burning the bit",
+      "title_th": "ดอกสว่านเจาะเหล็ก เลือกและใช้ยังไง",
+      "desc_th": "ดอกสว่านไฮสปีด HSS เจาะอะไรได้ มีขนาด 1.5 ถึง 6.0 มม. เจาะรูก่อนต๊าปเกลียว M3 ถึง M6 ใช้ดอกขนาดไหน และวิธีเจาะโลหะไม่ให้ดอกไหม้หรือทื่อเร็ว",
+      "og_desc_th": "ดอกไฮสปีดเจาะอะไรได้ ขนาดก่อนต๊าป และวิธีเจาะไม่ให้ดอกไหม้",
+      "card_th": "เจาะอะไรได้ ขนาดก่อนต๊าปเกลียว และวิธีเจาะไม่ให้ดอกไหม้",
+      "card_en": "What they drill, tap drill sizes, and how not to burn a bit",
+      "keywords": "ดอกสว่านเจาะเหล็ก, ดอกสว่านไฮสปีด, ดอกสว่าน HSS, ดอกสว่านเจาะสแตนเลส, ดอกสว่านต๊าปเกลียว, WYNNTOOLS",
+      "image": "assets/img/og-image.png",
+      "image_w": 1200,
+      "image_h": 630,
+      "published": "2026-12-24",
+      "modified": "2026-12-24",
+      "related": [
+        "bolt-cutter-sizes",
+        "tool-rust-care"
+      ],
+      "crumb": {
+        "href": "products/tools-cutter.html",
+        "th": "คัตเตอร์ เลื่อย ตะไบ ดอกสว่าน",
+        "en": "Knives, saws, files & drills"
+      },
+      "links": [
+        {
+          "href": "products/tool-hss-twist-drills.html",
+          "th": "ดอกสว่านไฮสปีด ทุกขนาด",
+          "en": "HSS drill bits, every size",
+          "sub_th": "รหัส ขนาด และจำนวนต่อลัง",
+          "sub_en": "Item numbers, sizes and carton counts"
+        }
+      ]
+    },
+    {
+      "slug": "circlip-pliers-internal-external",
+      "cat": "tools",
+      "short_th": "คีมหนีบแหวน กับ คีมถ่างแหวน",
+      "short_en": "Internal vs external circlip pliers",
+      "eyebrow_th": "คู่มือเลือกเครื่องมือช่าง",
+      "eyebrow_en": "Hand tool buying guide",
+      "h1_th": "คีมหนีบแหวน กับ คีมถ่างแหวน ต่างกันยังไง ใช้แบบไหน",
+      "h1_en": "Internal vs external circlip pliers: the difference and which to use",
+      "title_th": "คีมหนีบแหวน กับ คีมถ่างแหวน ต่างกันยังไง",
+      "desc_th": "คีมหนีบแหวนใช้กับแหวนล็อกในรู คีมถ่างแหวนใช้กับแหวนล็อกบนเพลา วิธีดูว่าต้องใช้แบบไหน ปากตรงหรือปากงอ ขนาด 175 และ 330 มม. และรุ่น WYNNTOOLS ที่มี",
+      "og_desc_th": "หนีบใช้กับแหวนในรู ถ่างใช้กับแหวนบนเพลา ดูยังไงและเลือกแบบไหน",
+      "card_th": "หนีบใช้กับแหวนในรู ถ่างใช้กับแหวนบนเพลา ปากตรงหรือปากงอ",
+      "card_en": "Internal for bores, external for shafts, straight or bent tips",
+      "keywords": "คีมหนีบแหวน, คีมถ่างแหวน, คีมหุบแหวน, คีมถ่างแหวนปากงอ, คีมถอดแหวนล็อก, circlip pliers, WYNNTOOLS",
+      "image": "assets/img/og/which-pliers-for-which-job.webp",
+      "image_w": 1200,
+      "image_h": 630,
+      "published": "2026-12-24",
+      "modified": "2026-12-24",
+      "related": [
+        "which-pliers-for-which-job",
+        "tool-rust-care"
+      ],
+      "crumb": {
+        "href": "products/tools-holding.html",
+        "th": "คีม แคลมป์ ปากกาจับ",
+        "en": "Pliers, clamps & vises"
+      },
+      "links": [
+        {
+          "href": "products/tool-circlip-pliers.html",
+          "th": "คีมหนีบและถ่างแหวน ทุกรุ่น",
+          "en": "Circlip pliers, every model",
+          "sub_th": "รหัส ขนาด รูป และจำนวนต่อลัง",
+          "sub_en": "Item numbers, sizes, photos and carton counts"
+        }
+      ]
     }
   ]
 }

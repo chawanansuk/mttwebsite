@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{var l=localStorage.getItem('mtt_lang');if(l&&l!=='th')document.documentElement.classList.add('pending-lang');}catch(e){}</script>
+<title>ใบขอราคา | MTT Hardware</title>
+<meta name="description" content="ใบขอราคาสินค้า MTT Hardware รวมรายการที่เลือกไว้ พิมพ์หรือบันทึกเป็น PDF แล้วส่งขอราคาทาง LINE">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<meta name="theme-color" content="#101a30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Anuphan:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Anuphan:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/theme.css?v=1ba64b55">
+<style>
+/* ใบขอราคา: รายการที่ลูกค้าเลือกไว้ (localStorage ผ่าน window.MTTQuote) — พิมพ์/บันทึก PDF ได้ ไม่มีราคาในระบบ ช่องราคาเว้นว่างให้ร้านกรอก */
+.qs{max-width:900px;margin:0 auto;padding-top:34px;padding-bottom:60px}
+.qs h1{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 6px}
+.qs .sub{color:var(--ink-dim);margin:0 0 18px;max-width:640px}
+.qs-acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.qs-sheet{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.qs-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:14px}
+.qs-head b{font-family:var(--font-head);font-size:1.15rem;display:block}
+.qs-head small{color:var(--ink-dim);display:block;font-size:.8rem}
+.qs-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 16px}
+.qs-fields label{font-size:.8rem;color:var(--ink-dim);display:block}
+.qs-fields input{width:100%;border:0;border-bottom:1px solid var(--line-strong);padding:6px 2px;font:inherit;background:transparent}
+.qs-fields input:focus{outline:2px solid var(--amber);outline-offset:2px}
+.qs-tablewrap{overflow-x:auto}
+table.qs-t{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+table.qs-t th{position:relative;font-family:var(--font-head);font-weight:600;text-align:left;background:var(--bg-soft);padding:8px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+table.qs-t td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.qs-t td.num{white-space:nowrap}
+table.qs-t input{width:70px;min-height:34px;padding:4px 6px;border:1px solid var(--line-strong);border-radius:var(--radius-xs);font:inherit;text-align:center}
+table.qs-t .blank{min-width:86px}
+.qs-rm{width:34px;height:34px;border:0;background:transparent;font-size:1.2rem;line-height:1;color:var(--ink-mute);cursor:pointer;border-radius:var(--radius-full)}
+.qs-rm:hover{background:var(--bg-soft);color:var(--ink)}
+.qs-note{font-size:.8rem;color:var(--ink-dim);margin:14px 0 0}
+.qs-empty{text-align:center;padding:34px 10px;color:var(--ink-dim)}
+.qs-empty .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media screen and (max-width:600px){.qs-fields{grid-template-columns:1fr}.qs-sheet{padding:16px}table.qs-t{min-width:0}table.qs-t .blank{display:none}table.qs-t td,table.qs-t th{padding:8px 6px}}
+@media print{
+  .skip,.site-header,.site-footer,.tabbar,.toast,.qs-acts,.qs .sub,.qs h1,.qs-rm,.noprint{display:none!important}
+  body,main,.wrap,.qs{padding:0!important;margin:0!important;background:#fff!important;max-width:none!important}
+  .qs-sheet{border:0;padding:0}
+  .qs-tablewrap{overflow:visible}
+  table.qs-t{min-width:0}
+  table.qs-t input{border:0;width:3.2em;min-height:0;padding:0;text-align:left;-moz-appearance:textfield}
+  table.qs-t input::-webkit-outer-spin-button,table.qs-t input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .qs-fields input{border-bottom:1px solid #999}
+}
+</style>
+</head>
+<body>
+<!--chrome:header-->
+<a class="skip" href="#main" data-th="ข้ามไปเนื้อหา" data-en="Skip to content">ข้ามไปเนื้อหา</a>
+<header class="site-header"><div class="wrap nav">
+  <a class="brand" href="/" aria-label="MTT Hardware หน้าแรก" data-th-aria-label="MTT Hardware หน้าแรก" data-en-aria-label="MTT Hardware home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span><span class="b-th">MTT Hardware<small data-th="เครื่องมือช่าง ส่งทั่วไทย" data-en="Tools · Ships nationwide">เครื่องมือช่าง ส่งทั่วไทย</small></span></a>
+  <nav class="nav-links" id="navLinks">
+      <a href="/" data-nav="home" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+      <a href="/#categories" data-nav="cats" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a>
+      <a href="/products" data-nav="products" data-th="สินค้าทั้งหมด" data-en="Products">สินค้าทั้งหมด</a>
+      <a href="/products/tools.html" data-nav="tools" data-th="เครื่องมือช่าง" data-en="Tools">เครื่องมือช่าง</a>
+      <a href="/products/safety-pins.html" data-nav="pins" data-th="เข็มกลัด" data-en="Safety pins">เข็มกลัด</a>
+      <a href="/#contact" data-nav="contact" data-th="ติดต่อ" data-en="Contact">ติดต่อ</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="search-btn" id="siteSearchBtn" aria-label="ค้นหาในเว็บ" data-th-aria-label="ค้นหาในเว็บ" data-en-aria-label="Search the site" aria-expanded="false" aria-controls="siteSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <a class="cart-btn" href="/products/jet-lighter.html#order" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า" data-th-aria-label="ตะกร้าสินค้า" data-en-aria-label="Cart" data-th-title="ตะกร้าสินค้า" data-en-title="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></a>
+    <div class="lang" role="group" aria-label="ภาษา" data-th-aria-label="ภาษา" data-en-aria-label="Language"><button data-lang="th" aria-pressed="true">TH</button><button data-lang="en" aria-pressed="false">EN</button></div>
+    <a class="btn btn-line btn-sm" data-shop="line-url" href="https://line.me/R/ti/p/@wynnstools" target="_blank" rel="noopener" aria-label="สั่งทาง LINE" data-th-aria-label="สั่งทาง LINE" data-en-aria-label="Order on LINE"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.58 7.39 8.42 8.03.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1.02.89.56 1.09-.46 5.86-3.45 8-5.91C21.4 13.4 22 11.85 22 10.13 22 5.64 17.52 2 12 2z"/></svg><span data-th="สั่งทาง LINE" data-en="LINE">สั่งทาง LINE</span></a>
+    <button class="nav-toggle" aria-label="เปิดเมนู" data-th-aria-label="เปิดเมนู" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div></header>
+<!--/chrome:header-->
+<main id="main" data-quote-page>
+<div class="wrap qs">
+  <h1 data-th="ใบขอราคา" data-en="Quote request">ใบขอราคา</h1>
+  <p class="sub" data-th="รายการที่คุณกด + ไว้จากหน้าเครื่องมือและหน้าเข็มกลัด ใส่จำนวนที่ต้องการ แล้วส่งขอราคาทาง LINE หรือพิมพ์เก็บไว้ได้ ราคาทางร้านแจ้งกลับทาง LINE" data-en="The items you added with + on the tool and safety pin pages. Set the quantities, then send the request on LINE or print it. We reply with prices on LINE.">รายการที่คุณกด + ไว้จากหน้าเครื่องมือและหน้าเข็มกลัด ใส่จำนวนที่ต้องการ แล้วส่งขอราคาทาง LINE หรือพิมพ์เก็บไว้ได้ ราคาทางร้านแจ้งกลับทาง LINE</p>
+
+  <div class="qs-acts" id="qsActs" hidden>
+    <a class="btn btn-line" id="qsLine" href="https://line.me/R/ti/p/@wynnstools" data-shop="line-url" target="_blank" rel="noopener" data-th="ส่งขอราคาทาง LINE" data-en="Send on LINE">ส่งขอราคาทาง LINE</a>
+    <button type="button" class="btn btn-ghost" id="qsPrint" data-th="พิมพ์ / บันทึกเป็น PDF" data-en="Print / save as PDF">พิมพ์ / บันทึกเป็น PDF</button>
+    <button type="button" class="btn btn-ghost" id="qsCopy" data-th="คัดลอกข้อความ" data-en="Copy as text">คัดลอกข้อความ</button>
+    <button type="button" class="btn btn-ghost" id="qsClear" data-th="ล้างรายการ" data-en="Clear list">ล้างรายการ</button>
+  </div>
+
+  <div class="qs-sheet" id="qsSheet" hidden>
+    <div class="qs-head">
+      <div>
+        <b data-th="ใบขอราคา" data-en="Quote request">ใบขอราคา</b>
+        <small><span data-th="ถึง" data-en="To">ถึง</span> MTT Hardware · <span data-th="บริษัท วินส์ทูลส์ ฮาร์ดแวร์ (ประเทศไทย) จำกัด" data-en="Wynns Tools Hardware (Thailand) Co., Ltd.">บริษัท วินส์ทูลส์ ฮาร์ดแวร์ (ประเทศไทย) จำกัด</span></small>
+        <small>LINE <span data-shop="line-id">@wynnstools</span> · <span data-th="โทร" data-en="Tel">โทร</span> <span data-shop="phone">061-662-9659</span> · mtthardware.com</small>
+      </div>
+      <div>
+        <small><span data-th="วันที่" data-en="Date">วันที่</span> <span id="qsDate"></span></small>
+        <small><span id="qsCount"></span></small>
+      </div>
+    </div>
+    <div class="qs-fields">
+      <div><label for="qsName" data-th="ชื่อผู้ขอราคา / ร้าน / บริษัท" data-en="Your name / shop / company">ชื่อผู้ขอราคา / ร้าน / บริษัท</label><input id="qsName" autocomplete="organization"></div>
+      <div><label for="qsPhone" data-th="เบอร์ติดต่อ หรือ LINE" data-en="Phone or LINE">เบอร์ติดต่อ หรือ LINE</label><input id="qsPhone" autocomplete="tel"></div>
+    </div>
+    <div class="qs-tablewrap">
+      <table class="qs-t">
+        <thead><tr>
+          <th scope="col">#</th>
+          <th scope="col" data-th="รหัส" data-en="Item no.">รหัส</th>
+          <th scope="col" data-th="รายการ" data-en="Description">รายการ</th>
+          <th scope="col" data-th="จำนวน" data-en="Qty">จำนวน</th>
+          <th scope="col" class="blank" data-th="ราคา/หน่วย" data-en="Unit price">ราคา/หน่วย</th>
+          <th scope="col" class="blank" data-th="รวม" data-en="Total">รวม</th>
+          <th scope="col" class="noprint"><span class="vh" data-th="ลบ" data-en="Remove">ลบ</span></th>
+        </tr></thead>
+        <tbody id="qsBody"></tbody>
+      </table>
+    </div>
+    <p class="qs-note" data-th="ช่องราคาเว้นว่างไว้ให้ร้านกรอก ใบนี้เป็นคำขอราคาจากลูกค้า ยังไม่ใช่ใบเสนอราคาหรือคำสั่งซื้อ" data-en="The price columns are left blank for the shop to fill in. This is a customer's request for a quote, not a quotation or an order.">ช่องราคาเว้นว่างไว้ให้ร้านกรอก ใบนี้เป็นคำขอราคาจากลูกค้า ยังไม่ใช่ใบเสนอราคาหรือคำสั่งซื้อ</p>
+  </div>
+
+  <div class="qs-sheet qs-empty" id="qsEmpty" hidden>
+    <p data-th="ยังไม่มีรายการในใบขอราคา กด + ข้างรหัสสินค้าในหน้าเครื่องมือ หรือกด “เพิ่มในรายการขอราคา” ในหน้าเบอร์เข็มกลัด แล้วกลับมาที่หน้านี้" data-en="Your quote request is empty. Tap + next to an item number on a tool page, or “Add to quote list” on a safety pin size page, then come back here.">ยังไม่มีรายการในใบขอราคา กด + ข้างรหัสสินค้าในหน้าเครื่องมือ หรือกด “เพิ่มในรายการขอราคา” ในหน้าเบอร์เข็มกลัด แล้วกลับมาที่หน้านี้</p>
+    <div class="acts">
+      <a class="btn btn-primary" href="/products/tools.html" data-th="ดูเครื่องมือช่าง" data-en="Browse tools">ดูเครื่องมือช่าง</a>
+      <a class="btn btn-ghost" href="/products/safety-pins.html" data-th="ดูเข็มกลัด" data-en="Browse safety pins">ดูเข็มกลัด</a>
+    </div>
+  </div>
+</div>
+</main>
+<!--chrome:footer-->
+<footer class="site-footer"><div class="wrap"><div class="foot-grid">
+  <div class="foot-brand"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span><span class="b-th">MTT Hardware<small data-th="เครื่องมือช่าง ส่งทั่วไทย" data-en="Tools · Ships nationwide">เครื่องมือช่าง ส่งทั่วไทย</small></span></div>
+    <p data-th="ร้านเครื่องมือช่างและฮาร์ดแวร์ออนไลน์ — ผู้นำเข้า WYNNTOOLS แต่เพียงผู้เดียวในไทย ราคาปลีก-ส่ง ส่งทั่วไทย" data-en="Online tools &amp; hardware — exclusive WYNNTOOLS importer in Thailand. Retail &amp; wholesale, nationwide.">ร้านเครื่องมือช่างและฮาร์ดแวร์ออนไลน์ — ผู้นำเข้า WYNNTOOLS แต่เพียงผู้เดียวในไทย ราคาปลีก-ส่ง ส่งทั่วไทย</p></div>
+  <div class="foot-col"><h2 data-th="สินค้า" data-en="Products">สินค้า</h2><ul>
+    <li><a href="/products/jet-lighter.html" data-th="ไฟฟู่ / ไฟแช็ก" data-en="Jet lighters">ไฟฟู่ / ไฟแช็ก</a></li>
+    <li><a href="/products/tools.html" data-th="เครื่องมือช่าง WYNNTOOLS" data-en="WYNNTOOLS">เครื่องมือช่าง WYNNTOOLS</a></li>
+    <li><a href="/products/tools-wrenches.html" data-th="ประแจ ลูกบล็อก" data-en="Wrenches &amp; sockets">ประแจ ลูกบล็อก</a></li>
+    <li><a href="/products/tools-holding.html" data-th="คีม แคลมป์ ปากกาจับ" data-en="Pliers &amp; clamps">คีม แคลมป์ ปากกาจับ</a></li>
+    <li><a href="/products/safety-pins.html" data-th="เข็มกลัดซ่อนปลาย" data-en="Safety pins">เข็มกลัดซ่อนปลาย</a></li>
+    <li><a href="/products/mtt-brand.html" data-th="สินค้าตรา M.T.T. ตราสิงโต" data-en="M.T.T. brand products">สินค้าตรา M.T.T. ตราสิงโต</a></li>
+    <li><a href="/products/safety-pins-wholesale.html" data-th="เข็มกลัด ขายส่งยกกล่อง" data-en="Safety pins wholesale">เข็มกลัด ขายส่งยกกล่อง</a></li>
+    <li><a href="/products/safety-pins-canvas.html" data-th="เข็มกลัดผ้าใบ เต็นท์" data-en="Canvas &amp; tent pins">เข็มกลัดผ้าใบ เต็นท์</a></li>
+    <li><a href="/products/safety-pins-lion-brand.html" data-th="เข็มกลัดตราสิงโต" data-en="Lion-brand safety pins">เข็มกลัดตราสิงโต</a></li>
+    <li><a href="/products" data-th="สินค้าทั้งหมด" data-en="All products">สินค้าทั้งหมด</a></li>
+    <li><a href="/#categories" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a></li>
+  </ul></div>
+  <div class="foot-col"><h2 data-th="บทความ" data-en="Guides">บทความ</h2><ul>
+    <li><a href="/articles/which-jet-lighter-brand.html" data-th="ไฟฟู่ยี่ห้อไหนดี" data-en="Which jet lighter">ไฟฟู่ยี่ห้อไหนดี</a></li>
+    <li><a href="/articles/jet-lighter-compact-or-large.html" data-th="รุ่นเล็กหรือรุ่นใหญ่" data-en="Compact or large">รุ่นเล็กหรือรุ่นใหญ่</a></li>
+    <li><a href="/articles/safety-pin-rust-care.html" data-th="เข็มกลัดเป็นสนิมไหม" data-en="Do safety pins rust?">เข็มกลัดเป็นสนิมไหม</a></li>
+    <li><a href="/articles/safety-pin-size-chart-printable.html" data-th="ตารางขนาดเข็มกลัดเท่าของจริง" data-en="Actual-size pin chart">ตารางขนาดเข็มกลัดเท่าของจริง</a></li>
+    <li><a href="/articles/bolt-cutter-sizes.html" data-th="กรรไกรตัดเหล็กเส้น ตัดได้กี่มิล" data-en="Bolt cutter sizes">กรรไกรตัดเหล็กเส้น ตัดได้กี่มิล</a></li>
+    <li><a href="/articles/hss-drill-bit-guide.html" data-th="ดอกสว่านเจาะเหล็ก เลือกและใช้ยังไง" data-en="HSS drill bit guide">ดอกสว่านเจาะเหล็ก เลือกและใช้ยังไง</a></li>
+    <li><a href="/articles" data-th="บทความทั้งหมด" data-en="All guides">บทความทั้งหมด</a></li>
+  </ul></div>
+  <div class="foot-col"><h2 data-th="ลิงก์" data-en="Links">ลิงก์</h2><ul>
+    <li><a href="/#why" data-th="ทำไมต้องเรา" data-en="Why us">ทำไมต้องเรา</a></li>
+    <li><a href="/#contact" data-th="ติดต่อ" data-en="Contact">ติดต่อ</a></li>
+    <li><a href="/privacy.html" data-th="ความเป็นส่วนตัว" data-en="Privacy">ความเป็นส่วนตัว</a></li>
+    <li><a data-shop="line-url" href="https://line.me/R/ti/p/@wynnstools" target="_blank" rel="noopener">LINE OA</a></li>
+  </ul></div>
+  <div class="foot-col"><h2 data-th="ติดต่อ" data-en="Contact">ติดต่อ</h2><div class="foot-contact">
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a data-shop="phone-tel" href="tel:+66616629659"><span data-shop="phone">061-662-9659</span></a></div>
+  </div></div>
+</div><div class="foot-bottom">
+  <span>© 2026 MTT Hardware · <span data-th="บริษัท วินส์ทูลส์ ฮาร์ดแวร์ (ประเทศไทย) จำกัด" data-en="Wynns Tools Hardware (Thailand) Co., Ltd.">บริษัท วินส์ทูลส์ ฮาร์ดแวร์ (ประเทศไทย) จำกัด</span> · <span data-th="สงวนลิขสิทธิ์" data-en="All rights reserved">สงวนลิขสิทธิ์</span></span>
+  <span data-th="ออกแบบเพื่อการสั่งซื้อที่ง่ายที่สุด" data-en="Built for the easiest ordering">ออกแบบเพื่อการสั่งซื้อที่ง่ายที่สุด</span>
+</div></div></footer>
+<nav class="tabbar" aria-label="เมนูหลัก" data-th-aria-label="เมนูหลัก" data-en-aria-label="Main menu">
+  <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span data-th="หน้าแรก" data-en="Home">หน้าแรก</span></a>
+  <a href="/products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 7 12 3l9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span data-th="สินค้า" data-en="Products">สินค้า</span></a>
+  <button type="button" id="tabSearchBtn" aria-expanded="false" aria-controls="siteSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-th="ค้นหา" data-en="Search">ค้นหา</span></button>
+  <a href="/products/jet-lighter.html#order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span data-th="ตะกร้า" data-en="Cart">ตะกร้า</span><span class="tab-badge" id="tabCartBadge" hidden>0</span></a>
+  <a class="tab-line" data-shop="line-url" href="https://line.me/R/ti/p/@wynnstools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.58 7.39 8.42 8.03.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1.02.89.56 1.09-.46 5.86-3.45 8-5.91C21.4 13.4 22 11.85 22 10.13 22 5.64 17.52 2 12 2z"/></svg><span data-th="ทัก LINE" data-en="LINE">ทัก LINE</span></a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!--/chrome:footer-->
+
+<script>window.MTT_BASE="/";window.MTT_PAGE="";</script>
+<script src="/assets/js/shop-config.js?v=871b2f71"></script>
+<script src="/assets/js/catalog.js?v=6d9a5f5f"></script>
+<script src="/assets/js/cart.js?v=397910ac"></script>
+<script src="/assets/js/quote-list.js?v=7360c4c9"></script>
+<script src="/assets/js/layout.js?v=bc5c90d6"></script>
+<script>
+(function () {
+  var Q = window.MTTQuote, body = document.getElementById("qsBody");
+  var sheet = document.getElementById("qsSheet"), empty = document.getElementById("qsEmpty"), acts = document.getElementById("qsActs");
+  var nameEl = document.getElementById("qsName"), phoneEl = document.getElementById("qsPhone");
+  function en() { return document.documentElement.lang === "en"; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* ชื่อ/เบอร์เก็บไว้ในเครื่องผู้ใช้เท่านั้น (ไม่ส่งไปไหนจนกว่าผู้ใช้กดส่ง LINE เอง) */
+  try { nameEl.value = localStorage.getItem("mtt_quote_name") || ""; phoneEl.value = localStorage.getItem("mtt_quote_phone") || ""; } catch (e) {}
+  function who() { return [nameEl.value.trim(), phoneEl.value.trim()].filter(Boolean).join(" · "); }
+  function fullText() { var w = who(); return Q.message() + (w ? "\n" + (en() ? "From: " : "จาก: ") + w : ""); }
+  function lineHref() { return window.CATALOG ? CATALOG.lineAsk(fullText()) : Q.lineHref(); }
+  function render() {
+    var items = Q.items(), has = items.length > 0;
+    sheet.hidden = !has; acts.hidden = !has; empty.hidden = has;
+    if (!has) return;
+    var d = new Date();
+    document.getElementById("qsDate").textContent = d.toLocaleDateString(en() ? "en-GB" : "th-TH", { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("qsCount").textContent = en() ? items.length + " item(s)" : items.length + " รายการ";
+    body.textContent = "";
+    items.forEach(function (x, i) {
+      var tr = el("tr");
+      tr.appendChild(el("td", "num", String(i + 1)));
+      var code = el("td", "num"); code.appendChild(el("b", "", x.c)); tr.appendChild(code);
+      var nm = en() && x.e ? x.e : x.n;
+      tr.appendChild(el("td", "", [nm && nm !== x.c ? nm : "", x.s].filter(Boolean).join(" · ")));
+      var q = el("td", "num"), inp = el("input"); inp.type = "number"; inp.min = "1"; inp.max = "99999"; inp.value = x.q; inp.inputMode = "numeric";
+      var u = en() ? (x.ue || "") : (x.u || "");
+      inp.setAttribute("aria-label", (en() ? "Quantity of " : "จำนวน ") + x.c);
+      inp.addEventListener("change", function () { Q.setQty(x.c, inp.value); });
+      q.appendChild(inp); if (u) q.appendChild(document.createTextNode(" " + u)); tr.appendChild(q);
+      tr.appendChild(el("td", "blank")); tr.appendChild(el("td", "blank"));
+      var rmTd = el("td", "noprint"), rm = el("button", "qs-rm", "×"); rm.type = "button";
+      rm.setAttribute("aria-label", (en() ? "Remove " : "ลบ ") + x.c);
+      rm.addEventListener("click", function () { Q.remove(x.c); });
+      rmTd.appendChild(rm); tr.appendChild(rmTd);
+      body.appendChild(tr);
+    });
+    document.getElementById("qsLine").href = lineHref();
+  }
+  document.addEventListener("quotechange", render);
+  document.addEventListener("langchange", render);
+  [nameEl, phoneEl].forEach(function (f) { f.addEventListener("input", function () {
+    try { localStorage.setItem("mtt_quote_name", nameEl.value); localStorage.setItem("mtt_quote_phone", phoneEl.value); } catch (e) {}
+    document.getElementById("qsLine").href = lineHref();
+  }); });
+  document.getElementById("qsPrint").addEventListener("click", function () { window.print(); });
+  document.getElementById("qsClear").addEventListener("click", function () { Q.clear(); });
+  document.getElementById("qsCopy").addEventListener("click", function () {
+    var txt = fullText(), done = function () { if (window.mttToast) mttToast(en() ? "Copied" : "คัดลอกแล้ว"); };
+    try {
+      var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand("copy"); document.body.removeChild(ta);
+      if (ok) return done();
+    } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () {});
+  });
+  render();
+})();
+</script>
+<script src="/_vercel/insights/script.js" defer></script>
+</body>
+</html>

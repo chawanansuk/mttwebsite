@@ -1,0 +1,107 @@
+{
+ "holding": {
+  "file": "mtt-holding.pdf",
+  "items": 97,
+  "kb": 569,
+  "hash": "e71460b30be0",
+  "date": "24/12/2569"
+ },
+ "electrical": {
+  "file": "mtt-electrical.pdf",
+  "items": 46,
+  "kb": 499,
+  "hash": "de37e230ba73",
+  "date": "24/12/2569"
+ },
+ "wrenches": {
+  "file": "mtt-wrenches.pdf",
+  "items": 179,
+  "kb": 660,
+  "hash": "2f63f08d6f84",
+  "date": "24/12/2569"
+ },
+ "screwdrivers": {
+  "file": "mtt-screwdrivers.pdf",
+  "items": 27,
+  "kb": 274,
+  "hash": "3f84e9f66d6a",
+  "date": "24/12/2569"
+ },
+ "automotive": {
+  "file": "mtt-automotive.pdf",
+  "items": 57,
+  "kb": 501,
+  "hash": "5e4c708ca800",
+  "date": "24/12/2569"
+ },
+ "cutting": {
+  "file": "mtt-cutting.pdf",
+  "items": 39,
+  "kb": 300,
+  "hash": "0e024f9ae073",
+  "date": "24/12/2569"
+ },
+ "cutter": {
+  "file": "mtt-cutter.pdf",
+  "items": 93,
+  "kb": 653,
+  "hash": "18bf6b4953e1",
+  "date": "24/12/2569"
+ },
+ "garden": {
+  "file": "mtt-garden.pdf",
+  "items": 33,
+  "kb": 273,
+  "hash": "d73e222386c4",
+  "date": "24/12/2569"
+ },
+ "striking": {
+  "file": "mtt-striking.pdf",
+  "items": 39,
+  "kb": 253,
+  "hash": "22040e8e7cd8",
+  "date": "24/12/2569"
+ },
+ "measuring": {
+  "file": "mtt-measuring.pdf",
+  "items": 15,
+  "kb": 162,
+  "hash": "7b973edb6cac",
+  "date": "24/12/2569"
+ },
+ "upholster": {
+  "file": "mtt-upholster.pdf",
+  "items": 29,
+  "kb": 258,
+  "hash": "1ab1ad737840",
+  "date": "24/12/2569"
+ },
+ "soldering": {
+  "file": "mtt-soldering.pdf",
+  "items": 10,
+  "kb": 161,
+  "hash": "ed627b5405af",
+  "date": "24/12/2569"
+ },
+ "hydraulic": {
+  "file": "mtt-hydraulic.pdf",
+  "items": 8,
+  "kb": 100,
+  "hash": "73f676bad940",
+  "date": "24/12/2569"
+ },
+ "padlock": {
+  "file": "mtt-padlock.pdf",
+  "items": 53,
+  "kb": 159,
+  "hash": "b17e65f97cf1",
+  "date": "24/12/2569"
+ },
+ "blades": {
+  "file": "mtt-blades.pdf",
+  "items": 14,
+  "kb": 70,
+  "hash": "0d245b5d9006",
+  "date": "24/12/2569"
+ }
+}

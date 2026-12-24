@@ -35,6 +35,8 @@ const LINE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="tru
 const BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>';
 const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>';
 
+const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+
 const LINE_ATTRS = `data-shop="line-url" href="${esc(S.LINE_URL || "#")}" target="_blank" rel="noopener"`;
 const TEL_HREF = `data-shop="phone-tel" href="tel:${esc(S.PHONE_TEL || "")}"`;
 
@@ -59,6 +61,7 @@ function headerHTML(base, page) {
       ${links}
   </nav>
   <div class="nav-right">
+    <button type="button" class="search-btn" id="siteSearchBtn" aria-label="ค้นหาในเว็บ" data-th-aria-label="ค้นหาในเว็บ" data-en-aria-label="Search the site" aria-expanded="false" aria-controls="siteSearch">${SEARCH_ICON}</button>
     <a class="cart-btn" href="${base}products/jet-lighter.html#order" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า" data-th-aria-label="ตะกร้าสินค้า" data-en-aria-label="Cart" data-th-title="ตะกร้าสินค้า" data-en-title="Cart">${CART_ICON}<span class="cart-badge" id="cartBadge" hidden>0</span></a>
     <div class="lang" role="group" aria-label="ภาษา" data-th-aria-label="ภาษา" data-en-aria-label="Language"><button data-lang="th" aria-pressed="true">TH</button><button data-lang="en" aria-pressed="false">EN</button></div>
     <a class="btn btn-line btn-sm" ${LINE_ATTRS} aria-label="สั่งทาง LINE" data-th-aria-label="สั่งทาง LINE" data-en-aria-label="Order on LINE">${LINE_ICON}<span data-th="สั่งทาง LINE" data-en="LINE">สั่งทาง LINE</span></a>
@@ -118,6 +121,7 @@ function tabbarHTML(base, page) {
   return `<nav class="tabbar" aria-label="เมนูหลัก" data-th-aria-label="เมนูหลัก" data-en-aria-label="Main menu">
   <a href="/"${cur(page === "home")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span data-th="หน้าแรก" data-en="Home">หน้าแรก</span></a>
   <a href="/products"${cur(isProducts)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 7 12 3l9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span data-th="สินค้า" data-en="Products">สินค้า</span></a>
+  <button type="button" id="tabSearchBtn" aria-expanded="false" aria-controls="siteSearch">${SEARCH_ICON}<span data-th="ค้นหา" data-en="Search">ค้นหา</span></button>
   <a href="${base}products/jet-lighter.html#order">${CART_ICON}<span data-th="ตะกร้า" data-en="Cart">ตะกร้า</span><span class="tab-badge" id="tabCartBadge" hidden>0</span></a>
   <a class="tab-line" ${LINE_ATTRS}>${LINE_ICON}<span data-th="ทัก LINE" data-en="LINE">ทัก LINE</span></a>
 </nav>`;

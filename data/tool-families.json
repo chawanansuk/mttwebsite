@@ -261,6 +261,78 @@
    "brand": "",
    "use_th": "กุญแจห่วงตัวเหล็กสีดำ ระบบล็อกแบบสปริง ใช้คล้องประตู ตู้ และกล่องเครื่องมือ มีทั้งคอสั้นและคอยาว",
    "use_en": "Black steel padlocks with spring locking, for doors, cabinets and toolboxes. Short and long shackle."
+  },
+  {
+   "slug": "wire-rope-cutters",
+   "cat": "cutting",
+   "group": "คีมตัดลวดสลิง",
+   "name_en": "Wire rope cutters",
+   "brand": "WYNNTOOLS",
+   "use_th": "คีมตัดลวดสลิงใช้ตัดลวดเหล็กทั้งแบบเส้นเดี่ยวและแบบควั่นเกลียว เช่น ลวดสลิงและสายเคเบิลเหล็ก เลือกความยาวตามขนาดลวดที่ต้องตัด",
+   "use_en": "Wire rope cutters cut steel wire, single strand or stranded, such as wire rope and steel cable. Choose the length by the size of wire you need to cut."
+  },
+  {
+   "slug": "tin-snips",
+   "cat": "cutting",
+   "group": "กรรไกรตัดแผ่นเหล็ก",
+   "name_en": "Tin snips",
+   "brand": "WYNNTOOLS",
+   "use_th": "กรรไกรตัดแผ่นเหล็กใช้ตัดแผ่นเหล็กรีดเย็นและแผ่นสแตนเลส มีสปริงช่วยดีดด้ามกลับหลังตัด รุ่นที่ยาวกว่าตัดแนวตรงระยะยาวได้สะดวกกว่า",
+   "use_en": "Tin snips cut cold-rolled steel sheet and stainless sheet. A spring opens the handles after each cut, and the longer models make long straight cuts easier."
+  },
+  {
+   "slug": "number-punches",
+   "cat": "cutter",
+   "group": "ตัวตอกเลข 0-9",
+   "name_en": "Number punch sets, 0–9",
+   "brand": "WYNNTOOLS",
+   "use_th": "ชุดตัวตอกเลขใช้ตอกตัวเลขลงบนผิวโลหะ เพื่อทำเลขรหัส เลขล็อต หรือเครื่องหมายบนชิ้นงาน มีขนาด 3 ถึง 8 มม.",
+   "use_en": "Number punch sets stamp digits into metal for part numbers, batch numbers or other marks. Sizes run from 3 to 8 mm."
+  },
+  {
+   "slug": "letter-punches",
+   "cat": "cutter",
+   "group": "ตัวตอกรหัส อังกฤษ",
+   "name_en": "Letter punch sets, A–Z",
+   "brand": "WYNNTOOLS",
+   "use_th": "ชุดตัวตอกตัวอักษรอังกฤษใช้ตอกตัวอักษรลงบนผิวโลหะ เพื่อทำรหัสหรือชื่อบนชิ้นงาน มีขนาด 3 ถึง 8 มม. ใช้คู่กับชุดตัวตอกเลขได้",
+   "use_en": "Letter punch sets stamp the English alphabet into metal for codes or names on a part. Sizes run from 3 to 8 mm, and they pair with the number punch sets."
+  },
+  {
+   "slug": "hammer-drill-chisels",
+   "cat": "cutter",
+   "group": "ดอกสกัด",
+   "name_en": "Hammer drill chisels",
+   "brand": "WYNNTOOLS",
+   "use_th": "ดอกสกัดสำหรับงานสกัดคอนกรีต อิฐ และปูน ปลายแหลมใช้เจาะนำและทุบให้แตก ปลายแบนใช้สกัดผิวและเซาะร่อง แจ้งรุ่นเครื่องที่ใช้ทาง LINE เพื่อเช็คว่าก้านใส่กันได้ก่อนสั่ง",
+   "use_en": "Chisel bits for breaking concrete, brick and mortar. The pointed tip starts holes and breaks material up; the flat tip chips surfaces and cuts channels. Tell us your machine on LINE so we can check the shank fits before you order."
+  },
+  {
+   "slug": "safety-stands",
+   "cat": "hydraulic",
+   "group": "ขาตั้งรถยนต์ 2 ชิ้น",
+   "name_en": "Axle stands, set of 2",
+   "brand": "WYNNTOOLS",
+   "use_th": "ขาตั้งรถยนต์ใช้ค้ำรถหลังยกด้วยแม่แรงแล้ว เพื่อไม่ให้รถทรุดลงระหว่างทำงาน ขายเป็นเซ็ต 2 ตัว เลือกรุ่นตามน้ำหนักรถ เป็นสินค้าพรีออเดอร์ ต้องสั่งล่วงหน้า",
+   "use_en": "Axle stands support a vehicle after it has been raised on a jack, so it cannot drop while you work. Sold as a set of two; choose the rating by vehicle weight. Made to order: please order in advance."
+  },
+  {
+   "slug": "keyed-alike-padlocks",
+   "cat": "padlock",
+   "group": "กุญแจสิงห์เงินMTTระบบลูกปืนแบบคีย์อะไลค์",
+   "name_en": "Silver Lion keyed-alike padlock sets",
+   "brand": "ตรา M.T.T.",
+   "use_th": "ชุดกุญแจสิงห์เงินแบบคีย์อะไลค์ ทุกลูกในชุดไขด้วยลูกกุญแจดอกเดียวกัน เหมาะกับบ้าน ร้าน โกดัง หรือหอพักที่มีหลายประตู มีชุด 3 ลูกและชุด 5 ลูก",
+   "use_en": "Silver Lion keyed-alike sets: every padlock in the set opens with the same key. They suit homes, shops, warehouses and rental blocks with several doors. Sets of three and of five."
+  },
+  {
+   "slug": "soheng-brass-padlocks",
+   "cat": "padlock",
+   "group": "กุญแจทองเหลืองแท้ ระบบลูกปืนคู่ กันสนิม กันตัด กันกุญแจผี",
+   "name_en": "Solid brass double ball-bearing padlocks",
+   "brand": "",
+   "use_th": "กุญแจคล้องตัวทองเหลืองแท้ ระบบลูกปืนคู่ ตัวกุญแจไม่เป็นสนิมแดง เหมาะกับประตูรั้วและที่กลางแจ้ง มีขนาด 40 และ 50 มม. ทั้งคอสั้นและคอยาว",
+   "use_en": "Solid brass padlocks with double ball-bearing locking. The body does not get red rust, so they suit gates and outdoor use. In 40 and 50 mm, short and long shackle."
   }
  ]
 }

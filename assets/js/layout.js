@@ -163,6 +163,83 @@
     }
   }, true);
 
+  /* ---------- ค้นหาทั้งเว็บ (ปุ่มแว่นขยายบนแถบบน) ----------
+     ดัชนีโหลดเมื่อกดปุ่มครั้งแรกเท่านั้น: หน้าเว็บ (site-index.json จาก _gen-search.mjs) + เครื่องมือรายรหัส (tools-index.json)
+     ผลลัพธ์: หน้าเว็บที่ตรงก่อน แล้วตามด้วยรหัสเครื่องมือ (ลิงก์ไปหน้าหมวดพร้อม ?q=รหัส) */
+  (function () {
+    var btns = [document.getElementById("siteSearchBtn"), document.getElementById("tabSearchBtn")].filter(Boolean); if (!btns.length) return;
+    var box, inp, out, hit, opener = null, data = null, failed = false, loading = false;
+    function expanded(v) { btns.forEach(function (b) { b.setAttribute("aria-expanded", v ? "true" : "false"); }); }
+    var KIND = { guide: ["บทความ", "Guide"], tools: ["เครื่องมือ", "Tools"], pins: ["เข็มกลัด", "Safety pins"], jet: ["ไฟฟู่", "Jet lighters"], page: ["หน้าเว็บ", "Page"] };
+    function en() { return document.documentElement.lang === "en"; }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function href(u) { return window.CATALOG && CATALOG.pageHref ? CATALOG.pageHref(u) : u; }
+    function load() {
+      if (data || loading) return; loading = true;
+      Promise.all([fetch("/assets/search/site-index.json"), fetch("/assets/search/tools-index.json")])
+        .then(function (rs) { if (!rs[0].ok || !rs[1].ok) throw 0; return Promise.all([rs[0].json(), rs[1].json()]); })
+        .then(function (d) {
+          d[0].forEach(function (p) { p[5] = (p[1] + " " + p[2]).toLowerCase(); });
+          d[1].items.forEach(function (x) { x[5] = (x[0] + " " + x[1] + " " + x[2] + " " + x[3]).toLowerCase(); });
+          data = { pages: d[0], tools: d[1] }; loading = false; render();
+        }).catch(function () { failed = true; loading = false; render(); });
+    }
+    function row(u, main, sub, tag) {
+      var a = el("a"); a.href = u;
+      a.appendChild(el("b", "", main));
+      if (sub) a.appendChild(el("span", "", sub));
+      a.appendChild(el("small", "", tag));
+      var li = el("li"); li.appendChild(a); return li;
+    }
+    function render() {
+      if (!box) return;
+      var q = inp.value.trim().toLowerCase(); out.textContent = "";
+      if (!q) { hit.textContent = en() ? "Type a product name, item number or topic" : "พิมพ์ชื่อสินค้า รหัส หรือเรื่องที่อยากอ่าน"; return; }
+      if (failed) { hit.textContent = en() ? "Search could not load. Please try again later." : "โหลดข้อมูลค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง"; return; }
+      if (!data) { hit.textContent = en() ? "Loading…" : "กำลังโหลด…"; return; }
+      var toks = q.split(/\s+/), all = function (h) { return toks.every(function (t) { return h.indexOf(t) >= 0; }); };
+      var pages = data.pages.filter(function (p) { return all(p[5] + " " + p[4]); })
+        .sort(function (a, b) { return (all(b[5]) ? 1 : 0) - (all(a[5]) ? 1 : 0); });
+      var tools = data.tools.items.filter(function (x) { return all(x[5]); });
+      var n = pages.length + tools.length;
+      if (!n) { hit.textContent = en() ? "No match. Try a shorter word or an item number." : "ไม่พบที่ตรงกับคำค้น ลองพิมพ์คำสั้นลงหรือพิมพ์รหัสสินค้า"; return; }
+      hit.textContent = en() ? n + " result(s)" + (n > 26 ? ", showing the first 26" : "") : "พบ " + n + " รายการ" + (n > 26 ? " แสดง 26 รายการแรก" : "");
+      pages.slice(0, 8).forEach(function (p) { var k = KIND[p[3]] || KIND.page; out.appendChild(row(href(p[0]), en() && p[2] ? p[2] : p[1], "", en() ? k[1] : k[0])); });
+      tools.slice(0, 26 - Math.min(8, pages.length)).forEach(function (x) {
+        var c = data.tools.cats[x[4]];
+        out.appendChild(row(href("/products/" + c[0]) + "?q=" + encodeURIComponent(x[0]), x[0], (en() && x[2] ? x[2] : x[1]) + (x[3] ? " · " + x[3] : ""), en() ? c[2] : c[1]));
+      });
+    }
+    function close(noFocus) { if (!box || box.hidden) return; box.hidden = true; expanded(false); if (!noFocus && opener) opener.focus(); }
+    function open() {
+      if (!box) {
+        box = el("div", "ssearch"); box.id = "siteSearch"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "false");
+        var inner = el("div", "ssearch-in");
+        var lab = el("label", "vh"); lab.htmlFor = "siteSearchInput";
+        inp = el("input"); inp.id = "siteSearchInput"; inp.type = "search"; inp.autocomplete = "off";
+        var x = el("button", "ssearch-x", "×"); x.type = "button";
+        hit = el("div", "ssearch-hit"); hit.setAttribute("role", "status");
+        out = el("ul", "ssearch-out");
+        var top = el("div", "ssearch-top"); top.appendChild(inp); top.appendChild(x);
+        inner.appendChild(lab); inner.appendChild(top); inner.appendChild(hit); inner.appendChild(out); box.appendChild(inner);
+        document.querySelector(".site-header").appendChild(box);
+        inp.addEventListener("input", render);
+        x.addEventListener("click", function () { close(); });
+        box._lab = lab; box._x = x;
+      }
+      var e = en();
+      box.setAttribute("aria-label", e ? "Search the site" : "ค้นหาในเว็บ");
+      box._lab.textContent = e ? "Search the site" : "ค้นหาในเว็บ";
+      box._x.setAttribute("aria-label", e ? "Close search" : "ปิดช่องค้นหา");
+      inp.placeholder = e ? "Search products, item numbers, guides" : "ค้นหาสินค้า รหัส หรือบทความ";
+      box.hidden = false; expanded(true); load(); render(); inp.focus();
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { if (box && !box.hidden) close(); else { opener = b; open(); } }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    document.addEventListener("click", function (e) { if (box && !box.hidden && !e.target.closest(".ssearch,#siteSearchBtn,#tabSearchBtn")) close(true); });
+    document.addEventListener("langchange", function () { if (box && !box.hidden) open(); });
+  })();
+
   /* fire once so pages render in the saved language (หน้าที่ภาษาตาม URL ไม่บันทึกทับค่าที่ผู้ใช้เลือก) */
   applyLang(lang, !pageLang);
 })();

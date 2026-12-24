@@ -63,6 +63,7 @@ for (const a of JSON.parse(readFileSync(join(ROOT, "data/articles.json"), "utf8"
 /* หน้าสินค้ารายตระกูลของเครื่องมือ (data/tool-families.json) */
 const TOOL_FAMILIES = JSON.parse(readFileSync(join(ROOT, "data/tool-families.json"), "utf8")).families;
 for (const f of TOOL_FAMILIES) ALL_PAGES.push(`/products/tool-${f.slug}.html`);
+ALL_PAGES.push("/quote.html");
 
 /* ---- header/footer อยู่ใน HTML ดิบ (บอตที่ไม่รัน JS เห็น) และตรงกับ _chrome.mjs ---- */
 console.log("\n[ header/footer ฝังใน HTML ]");
@@ -508,8 +509,19 @@ console.log("\n[ ค้นหาข้ามหมวด + รายการข
   assert(idx.items.length === total && idx.cats.every((c) => existsSync(join(ROOT, "products", c[0]))), `ดัชนีค้นหามีครบทุกรายการ (${idx.items.length}/${total}) และชี้หน้าหมวดที่มีจริง`);
   /* .vercelignore ใช้รูปแบบ gitignore: "data/" ตัดโฟลเดอร์ชื่อ data ทุกระดับ (เคยทำดัชนีใน assets/data/ หายจากเว็บจริง) */
   const ignored = readFileSync(join(ROOT, ".vercelignore"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#") && l.endsWith("/")).map((l) => l.slice(0, -1));
-  const used = readFileSync(join(ROOT, "assets/js/tools-search.js"), "utf8").match(/fetch\("([^"]+)"\)/)[1];
-  assert(existsSync(join(ROOT, used)) && !used.split("/").some((seg) => ignored.includes(seg)), "ไฟล์ดัชนีที่หน้าเว็บเรียก (" + used + ") มีจริงและไม่โดน .vercelignore ตัดออก");
+  const fetched = ["assets/js/tools-search.js", "assets/js/layout.js"].flatMap((f) => [...readFileSync(join(ROOT, f), "utf8").matchAll(/fetch\("(\/[^"]+)"\)/g)].map((m) => m[1]));
+  const badFetch = fetched.filter((u) => !existsSync(join(ROOT, u)) || u.split("/").some((seg) => ignored.includes(seg)));
+  assert(fetched.length >= 3 && !badFetch.length, `ไฟล์ข้อมูลที่หน้าเว็บ fetch (${[...new Set(fetched)].join(", ")}) มีจริงและไม่โดน .vercelignore ตัดออก` + (badFetch.length ? " → " + badFetch.join(", ") : ""));
+  /* แคตตาล็อก PDF: ทุกหมวดมีไฟล์ และสร้างจากข้อมูลชุดปัจจุบัน (แฮชใน manifest ตรงกับ data/wynn-tools.json) */
+  {
+    const CAT = await import(new URL("../_gen-catalog-pdf.mjs", import.meta.url));
+    const MF = JSON.parse(readFileSync(join(ROOT, "assets/catalog/manifest.json"), "utf8"));
+    const cats = JSON.parse(readFileSync(join(ROOT, "data/wynn-tools.json"), "utf8")).categories.filter((c) => existsSync(join(ROOT, "products", `tools-${c.id}.html`)));
+    const stalePdf = cats.filter((c) => !MF[c.id] || MF[c.id].hash !== CAT.catHash(c) || !existsSync(join(ROOT, "assets/catalog", MF[c.id].file)) || statSync(join(ROOT, "assets/catalog", MF[c.id].file)).size < 20000).map((c) => c.id);
+    assert(cats.length === 15 && !stalePdf.length, "แคตตาล็อก PDF ครบ 15 หมวดและตรงกับข้อมูลล่าสุด" + (stalePdf.length ? " → " + stalePdf.join(", ") + " · รัน npm run catalog แล้ว npm run gen" : ""));
+    const noLink = cats.filter((c) => !readFileSync(join(ROOT, "products", `tools-${c.id}.html`), "utf8").includes(`assets/catalog/${MF[c.id] && MF[c.id].file}"`)).map((c) => c.id);
+    assert(!noLink.length && (readFileSync(join(ROOT, "products/tools.html"), "utf8").match(/assets\/catalog\/mtt-[a-z]+\.pdf/g) || []).length === 15, "หน้าหมวดและหน้ารวมเครื่องมือมีลิงก์ดาวน์โหลด PDF ครบ" + (noLink.length ? " → " + noLink.join(", ") : ""));
+  }
   const page = await newPage({ width: 390, height: 844 });
   await page.goto(base + "/products/tools.html", { waitUntil: "domcontentloaded" });
   await page.fill("#allFind", "WS005L");
@@ -542,6 +554,61 @@ console.log("\n[ ค้นหาข้ามหมวด + รายการข
   await page.click(".qclear");
   assert(await page.locator(".qbar").isHidden(), "ล้างรายการแล้วแถบหาย");
   await page.close();
+}
+
+/* ---- รายการขอราคารวมเข็มกลัด + ใบขอราคา (/quote.html) + ค้นหาทั้งเว็บ ---- */
+console.log("\n[ ใบขอราคา + ค้นหาทั้งเว็บ ]");
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  const perr = []; page.on("pageerror", (e) => perr.push(e.message));
+  await page.goto(base + "/quote.html", { waitUntil: "domcontentloaded" });
+  assert(await page.locator("#qsEmpty").isVisible() && await page.locator("#qsSheet").isHidden(), "ใบขอราคา: ยังไม่มีรายการ แสดงข้อความแนะนำ ไม่แสดงตารางเปล่า");
+  await page.goto(base + "/products/safety-pins-2.html", { waitUntil: "domcontentloaded" });
+  await page.click("[data-quote-add]");
+  assert((await page.getAttribute("[data-quote-add]", "aria-pressed")) === "true" && /1/.test(await page.textContent(".qtoggle")), "หน้าเบอร์เข็มกลัด: กดเพิ่มในรายการขอราคาได้ และแถบรายการขึ้น");
+  await page.goto(base + "/products/tools-wrenches.html", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(300);
+  await page.locator(".ql-add").nth(1).click();
+  await page.goto(base + "/quote.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#qsBody input").first().fill("7");
+  await page.locator("#qsBody input").first().dispatchEvent("change");
+  await page.fill("#qsName", "ร้านทดสอบ");
+  const qmsg = decodeURIComponent(await page.getAttribute("#qsLine", "href"));
+  assert((await page.locator("#qsBody tr").count()) === 2 && qmsg.includes("ขอราคาสินค้า 2 รายการ") && qmsg.includes("เข็มกลัดเบอร์ 2") && qmsg.includes("x 7 กล่อง") && qmsg.includes("จาก: ร้านทดสอบ"),
+    "ใบขอราคา: รวมเข็มกลัดกับเครื่องมือในใบเดียว แก้จำนวนได้ และข้อความ LINE มีครบพร้อมชื่อผู้ขอ");
+  assert((await page.locator(".qbar").count()) === 0 && (await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)), "ใบขอราคา: ไม่มีแถบลอยซ้อน และไม่ล้นจอมือถือ");
+  await page.emulateMedia({ media: "print" });
+  const printed = await page.evaluate(() => ({ header: getComputedStyle(document.querySelector(".site-header")).display, acts: getComputedStyle(document.getElementById("qsActs")).display, blank: getComputedStyle(document.querySelector("table.qs-t th.blank")).display }));
+  assert(printed.header === "none" && printed.acts === "none" && printed.blank !== "none", "ใบขอราคา: ตอนพิมพ์ซ่อนเมนูและปุ่ม เหลือใบขอราคาพร้อมช่องราคาว่าง");
+  await page.emulateMedia({ media: "screen" });
+  await page.click("#qsClear");
+  assert(await page.locator("#qsEmpty").isVisible(), "ใบขอราคา: ล้างรายการแล้วกลับเป็นหน้าว่าง");
+  /* ค้นหาทั้งเว็บ: มือถือเปิดจากแท็บล่าง (ปุ่มบน header ซ่อน) */
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  assert(await page.locator("#siteSearchBtn").isHidden() && await page.locator("#tabSearchBtn").isVisible() && (await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)), "มือถือ: ปุ่มค้นหาอยู่ในแถบล่าง header ไม่ล้นจอ");
+  await page.click("#tabSearchBtn");
+  await page.fill("#siteSearchInput", "เข็มกลัดเป็นสนิม");
+  await page.waitForSelector(".ssearch-out li a");
+  assert((await page.getAttribute(".ssearch-out li a", "href")) === "/articles/safety-pin-rust-care.html", "ค้นหาทั้งเว็บ: พิมพ์เรื่องที่อยากอ่านแล้วเจอบทความ");
+  await page.fill("#siteSearchInput", "WS005L");
+  await page.waitForFunction(() => { const a = document.querySelector(".ssearch-out li a"); return a && a.getAttribute("href").includes("q=WS005L"); });
+  assert(/^\/products\/tools-wrenches\.html\?q=WS005L$/.test(await page.getAttribute(".ssearch-out li a", "href")), "ค้นหาทั้งเว็บ: พิมพ์รหัสแล้วได้ลิงก์ไปหน้าหมวดพร้อม ?q=");
+  await page.keyboard.press("Escape");
+  assert(await page.locator(".ssearch").isHidden() && (await page.evaluate(() => document.activeElement.id)) === "tabSearchBtn", "ค้นหาทั้งเว็บ: กด Esc ปิดและโฟกัสกลับที่ปุ่ม");
+  await ctx.close();
+  const d = await newPage({ width: 1280, height: 900 });
+  await d.goto(base + "/en/products/tools.html", { waitUntil: "domcontentloaded" });
+  await d.click("#siteSearchBtn");
+  await d.fill("#siteSearchInput", "safety pin");
+  await d.waitForSelector(".ssearch-out li a");
+  const enHref = await d.getAttribute(".ssearch-out li a", "href");
+  assert(enHref.startsWith("/en/") && /result/.test(await d.textContent(".ssearch-hit")), "ค้นหาทั้งเว็บ: หน้าอังกฤษได้ผลลัพธ์และลิงก์ไปหน้า /en (" + enHref + ")");
+  await d.close();
+  assert(!perr.length, "ใบขอราคาและค้นหา: ไม่มี JS error" + (perr.length ? " → " + perr[0] : ""));
+  const SI = JSON.parse(readFileSync(join(ROOT, "assets/search/site-index.json"), "utf8"));
+  const thPages = [...SITEMAP.matchAll(/<loc>https:\/\/mtthardware\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]).filter((u) => !u.startsWith("/en") && u !== "/privacy.html");
+  assert(SI.length === thPages.length && thPages.every((u) => SI.some((r) => r[0] === u)), `ดัชนีค้นหาทั้งเว็บมีครบทุกหน้าไทยใน sitemap (${SI.length}/${thPages.length})`);
 }
 
 /* ---- เครื่องคำนวณเข็มกลัดงานวิ่ง: เลือกเบอร์ 0/2 ---- */
