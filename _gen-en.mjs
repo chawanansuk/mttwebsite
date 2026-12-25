@@ -13,7 +13,8 @@ import { fileURLToPath } from "url";
 
 export const SITE = "https://mtthardware.com";
 /* ทุกหน้ามีฉบับอังกฤษแล้ว (แคตตาล็อกเครื่องมือรายหมวดและหน้าตรา M.T.T. ได้ฉบับอังกฤษจาก data/en-tools.json) */
-export const hasEn = (u) => !u.startsWith("/en") && u !== "/404.html";
+/* /quote.html เป็นหน้าเดียวสองภาษา (noindex สลับภาษาด้วย JS) ไม่มีไฟล์ใน /en — ลิงก์จากหน้าอังกฤษต้องชี้หน้าเดิม */
+export const hasEn = (u) => !u.startsWith("/en") && u !== "/404.html" && u !== "/quote.html";
 export const enUrl = (u) => u === "/" ? "/en" : "/en" + u;
 export const urlToFile = (u) => u === "/" ? "index.html" : u === "/products" ? "products/index.html" : u === "/articles" ? "articles/index.html" : u.slice(1);
 /* หน้าไทยทั้งหมดที่จะมีฉบับอังกฤษ (อ่านจาก sitemap ที่ _gen-sitemap.mjs สร้าง) */

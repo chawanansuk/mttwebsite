@@ -30,7 +30,7 @@ const rule = (f) => {
 };
 const loc = (f) => f === "index.html" ? `${SITE}/` : /^(products|articles)\/index\.html$/.test(f) ? `${SITE}/${f.split("/")[0]}` : `${SITE}/${f}`;
 
-const files = globSync("{index,privacy}.html").concat(globSync("products/*.html"), globSync("articles/*.html")).sort();
+const files = globSync("{index,privacy,wholesale}.html").concat(globSync("products/*.html"), globSync("articles/*.html")).sort();
 /* image sitemap: รูปสินค้าที่อยู่ใน HTML ของหน้า (ไม่นับไอคอน svg) — ใช้ไฟล์ขนาดเต็มแทนรูปย่อ -sm/-640
    ช่วยให้ Google Images เก็บรูปเครื่องมือราว 500 รูปที่ส่วนใหญ่อยู่ลึกในตารางยาว */
 const xmlEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

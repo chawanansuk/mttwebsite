@@ -102,6 +102,7 @@ function footerHTML(base) {
   <div class="foot-col"><h2 data-th="ลิงก์" data-en="Links">ลิงก์</h2><ul>
     ${li("/#why", "ทำไมต้องเรา", "Why us")}
     ${li("/#contact", "ติดต่อ", "Contact")}
+    ${li(base + "wholesale.html", "สำหรับร้านค้า", "For shops")}
     ${li(base + "privacy.html", "ความเป็นส่วนตัว", "Privacy")}
     <li><a ${LINE_ATTRS}>LINE OA</a></li>
   </ul></div>

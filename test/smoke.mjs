@@ -63,7 +63,7 @@ for (const a of JSON.parse(readFileSync(join(ROOT, "data/articles.json"), "utf8"
 /* หน้าสินค้ารายตระกูลของเครื่องมือ (data/tool-families.json) */
 const TOOL_FAMILIES = JSON.parse(readFileSync(join(ROOT, "data/tool-families.json"), "utf8")).families;
 for (const f of TOOL_FAMILIES) ALL_PAGES.push(`/products/tool-${f.slug}.html`);
-ALL_PAGES.push("/quote.html");
+ALL_PAGES.push("/quote.html", "/wholesale.html");
 
 /* ---- header/footer อยู่ใน HTML ดิบ (บอตที่ไม่รัน JS เห็น) และตรงกับ _chrome.mjs ---- */
 console.log("\n[ header/footer ฝังใน HTML ]");
@@ -609,6 +609,37 @@ console.log("\n[ ใบขอราคา + ค้นหาทั้งเว็
   const SI = JSON.parse(readFileSync(join(ROOT, "assets/search/site-index.json"), "utf8"));
   const thPages = [...SITEMAP.matchAll(/<loc>https:\/\/mtthardware\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]).filter((u) => !u.startsWith("/en") && u !== "/privacy.html");
   assert(SI.length === thPages.length && thPages.every((u) => SI.some((r) => r[0] === u)), `ดัชนีค้นหาทั้งเว็บมีครบทุกหน้าไทยใน sitemap (${SI.length}/${thPages.length})`);
+}
+
+/* ---- ไฟล์สินค้า Google Merchant: มีเฉพาะสินค้าที่มีราคาจริง ---- */
+{
+  const MF = await import(new URL("../_gen-merchant-feed.mjs", import.meta.url));
+  const pinsData = JSON.parse(readFileSync(join(ROOT, "data/pins.json"), "utf8")).sizes;
+  const feed = existsSync(join(ROOT, "merchant-feed.xml")) ? readFileSync(join(ROOT, "merchant-feed.xml"), "utf8") : "";
+  const priced = pinsData.filter((p) => p.price && typeof p.price.box === "number").length;
+  const pinItems = (feed.match(/<g:id>PIN-/g) || []).length;
+  const prices = [...feed.matchAll(/<g:price>([\d.]+) THB<\/g:price>/g)].map((m) => +m[1]);
+  const imgs = [...feed.matchAll(/<g:image_link>https:\/\/mtthardware\.com\/([^<]+)<\/g:image_link>/g)].map((m) => m[1]);
+  assert(pinItems === priced && prices.length === (feed.match(/<item>/g) || []).length && prices.every((n) => n > 0) && imgs.every((f) => existsSync(join(ROOT, f))),
+    `merchant-feed.xml: ${prices.length} รายการ ทุกรายการมีราคาและรูปจริง เข็มกลัดเข้าไฟล์เท่าจำนวนเบอร์ที่มีราคา (${pinItems}/${priced})`);
+  const fake = MF.feedItems([], [{ no: "2", mm: 38, wire: "0.90", pack: { min: 864, max: 864 }, price: { box: 123 } }, { no: "3", mm: 46, wire: "1.0", pack: { min: 576, max: 576 }, price: { box: null } }]);
+  assert(fake.length === 1 && fake[0].id === "PIN-2" && fake[0].price === 123 && /safety-pins-2\.html$/.test(fake[0].link) && MF.feedXML(fake).includes("<g:price>123.00 THB</g:price>"),
+    "merchant feed: เบอร์ที่ใส่ราคาแล้วเข้าไฟล์ เบอร์ที่ราคายังว่างไม่เข้า (ทดสอบด้วยข้อมูลสมมุติ)");
+}
+
+/* ---- หน้าเข็มกลัดหลัก: มือถือไม่โหลดรูปตารางแนวนอนที่ซ่อนอยู่ (เคยโหลดทิ้ง 95 KB) ---- */
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage(); const got = [];
+  page.on("request", (r) => { if (/safety-pin-sizes[^/]*\.webp|\.mp4/.test(r.url())) got.push(r.url().split("/").pop()); });
+  await page.goto(base + "/products/safety-pins.html", { waitUntil: "load" });
+  await page.waitForTimeout(400);
+  assert(got.length === 1 && /^safety-pin-sizes-tall/.test(got[0]), "หน้าเข็มกลัดบนมือถือ: โหลดรูปตารางขนาดแนวตั้งรูปเดียว ไม่โหลดรูปแนวนอนหรือคลิปที่ซ่อนอยู่ (" + got.join(", ") + ")");
+  await ctx.close();
+  const d = await newPage({ width: 1280, height: 900 });
+  await d.goto(base + "/products/safety-pins.html", { waitUntil: "load" });
+  assert(/safety-pin-sizes\.webp$/.test(await d.$eval("#sizeVideo", (v) => v.poster)), "หน้าเข็มกลัดบนจอคอม: คลิปตารางขนาดมี poster");
+  await d.close();
 }
 
 /* ---- เครื่องคำนวณเข็มกลัดงานวิ่ง: เลือกเบอร์ 0/2 ---- */

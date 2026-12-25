@@ -19,6 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/assets/img/products/safety-pin-sizes.webp" media="(min-width:861px)" fetchpriority="high">
 <link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#101a30">
@@ -227,11 +228,13 @@ table.size td b{font-family:var(--font-head)}
     </div>
     </div>
     <video class="hero-pins hero-wide" id="sizeVideo" muted playsinline loop preload="none"
-           poster="/assets/img/products/safety-pin-sizes.webp" width="1535" height="1024"
+           data-poster="/assets/img/products/safety-pin-sizes.webp" width="1535" height="1024"
            aria-label="Lion safety pin size chart, all 10 sizes 000–7, from 19 mm to 85 mm, with wire gauge" data-th-aria-label="ตารางขนาดเข็มกลัดซ่อนปลาย ตราสิงโต ครบ 10 เบอร์ 000–7 ตั้งแต่ 19 มม. ถึง 85 มม. พร้อมขนาดลวด" data-en-aria-label="Lion safety pin size chart, all 10 sizes 000–7, from 19 mm to 85 mm, with wire gauge">
       <source src="/assets/video/safety-pin-sizes.mp4" type="video/mp4">
-      <img src="/assets/img/products/safety-pin-sizes.webp" alt="Lion safety pin size chart, all 10 sizes 000–7, from 19 mm to 85 mm, with wire gauge" data-th-alt="ตารางขนาดเข็มกลัดซ่อนปลาย ตราสิงโต ครบ 10 เบอร์ 000–7 ตั้งแต่ 19 มม. ถึง 85 มม. พร้อมขนาดลวด" data-en-alt="Lion safety pin size chart, all 10 sizes 000–7, from 19 mm to 85 mm, with wire gauge" width="1535" height="1024">
+      <img loading="lazy" src="/assets/img/products/safety-pin-sizes.webp" alt="Lion safety pin size chart, all 10 sizes 000–7, from 19 mm to 85 mm, with wire gauge" data-th-alt="ตารางขนาดเข็มกลัดซ่อนปลาย ตราสิงโต ครบ 10 เบอร์ 000–7 ตั้งแต่ 19 มม. ถึง 85 มม. พร้อมขนาดลวด" data-en-alt="Lion safety pin size chart, all 10 sizes 000–7, from 19 mm to 85 mm, with wire gauge" width="1535" height="1024">
     </video>
+    <script>/* poster ของคลิปใส่เฉพาะจอกว้าง — เดิมอยู่ใน HTML ทำให้มือถือโหลดรูป 95 KB ที่ซ่อนอยู่ทิ้ง แย่งเน็ตกับรูปหลักของหน้า */
+    (function(){var v=document.getElementById("sizeVideo");if(v&&window.matchMedia&&matchMedia("(min-width:861px)").matches)v.poster=v.getAttribute("data-poster");})();</script>
     <img class="hero-tall" src="/assets/img/products/safety-pin-sizes-tall.webp"
          srcset="/assets/img/products/safety-pin-sizes-tall-sm.webp 640w, /assets/img/products/safety-pin-sizes-tall.webp 1024w"
          sizes="(max-width:860px) 92vw, 420px" fetchpriority="high"
@@ -412,6 +415,7 @@ table.size td b{font-family:var(--font-head)}
   <div class="foot-col"><h2 data-th="ลิงก์" data-en="Links">Links</h2><ul>
     <li><a href="/en#why" data-th="ทำไมต้องเรา" data-en="Why us">Why us</a></li>
     <li><a href="/en#contact" data-th="ติดต่อ" data-en="Contact">Contact</a></li>
+    <li><a href="/en/wholesale.html" data-th="สำหรับร้านค้า" data-en="For shops">For shops</a></li>
     <li><a href="/en/privacy.html" data-th="ความเป็นส่วนตัว" data-en="Privacy">Privacy</a></li>
     <li><a data-shop="line-url" href="https://line.me/R/ti/p/@wynnstools" target="_blank" rel="noopener">LINE OA</a></li>
   </ul></div>
@@ -439,7 +443,7 @@ table.size td b{font-family:var(--font-head)}
 (function(){var v=document.getElementById("sizeVideo"); if(!v||!window.matchMedia) return;
  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
  var mq=matchMedia("(min-width:861px)");
- function sync(){ if(mq.matches){ v.preload="auto"; v.play().catch(function(){}); } else { v.pause(); } }
+ function sync(){ if(mq.matches){ if(!v.poster) v.poster=v.getAttribute("data-poster"); v.preload="auto"; v.play().catch(function(){}); } else { v.pause(); } }
  sync(); if(mq.addEventListener) mq.addEventListener("change",sync);
 })();
 </script>

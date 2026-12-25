@@ -4,3 +4,8 @@ npm-debug.log*
 .vercel
 _shot*.mjs
 _*.tmp.mjs
+
+# ไฟล์ชั่วคราวของตัวสร้างคลิป
+docs/clips/.stills/
+docs/clips/.frames/
+docs/clips/.clip.html

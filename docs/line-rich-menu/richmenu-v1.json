@@ -1,0 +1,89 @@
+{
+  "size": {
+    "width": 2500,
+    "height": 1686
+  },
+  "selected": false,
+  "name": "mtt-menu-v1",
+  "chatBarText": "เมนูสินค้า",
+  "areas": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "เครื่องมือช่าง",
+        "uri": "https://mtthardware.com/products/tools.html?utm_source=line&utm_medium=richmenu&utm_campaign=menu-v1"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 0,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "เข็มกลัด",
+        "uri": "https://mtthardware.com/products/safety-pins.html?utm_source=line&utm_medium=richmenu&utm_campaign=menu-v1"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "ไฟฟู่",
+        "uri": "https://mtthardware.com/products/jet-lighter.html?utm_source=line&utm_medium=richmenu&utm_campaign=menu-v1"
+      }
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "แคตตาล็อก PDF",
+        "uri": "https://mtthardware.com/products/tools.html?utm_source=line&utm_medium=richmenu&utm_campaign=menu-v1#pdf"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 843,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "ขอราคาหลายรายการ",
+        "uri": "https://mtthardware.com/quote.html?utm_source=line&utm_medium=richmenu&utm_campaign=menu-v1"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "สำหรับร้านค้า",
+        "uri": "https://mtthardware.com/wholesale.html?utm_source=line&utm_medium=richmenu&utm_campaign=menu-v1"
+      }
+    }
+  ]
+}
